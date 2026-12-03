@@ -1,16 +1,19 @@
 :host {
   display: inline-flex;
   position: fixed;
-  z-index: 1000;
+  z-index: var(--origo-z-overlay, 1000);
 }
+
 :host(.origo-position-bottom-right) {
-  bottom: var(--origo-spacing-container-padding);
-  right: var(--origo-spacing-container-padding);
+  inset-block-end: var(--origo-space-lg, 1.5rem);
+  inset-inline-end: var(--origo-space-lg, 1.5rem);
 }
+
 :host(.origo-position-bottom-left) {
-  bottom: var(--origo-spacing-container-padding);
-  left: var(--origo-spacing-container-padding);
+  inset-block-end: var(--origo-space-lg, 1.5rem);
+  inset-inline-start: var(--origo-space-lg, 1.5rem);
 }
+
 button {
   cursor: pointer;
   background-color: var(--origo-color-surface-primary);
@@ -18,29 +21,38 @@ button {
   border: none;
   border-radius: var(--origo-radius-xl);
   box-shadow: var(--origo-shadow-md);
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--origo-spacing-sm, 8px);
-  min-width: 48px;
-  min-height: 48px;
-  padding: 0 var(--origo-spacing-container-padding);
+  gap: var(--origo-space-sm, 0.5rem);
+  min-inline-size: 3rem;
+  min-block-size: 3rem;
+  padding-block: 0;
+  padding-inline: var(--origo-space-md, 1rem);
+  font-family: var(--origo-typography-button-font-family, inherit);
+  font-size: var(--origo-typography-button-font-size, 0.875rem);
+  font-weight: var(--origo-typography-button-font-weight, 600);
   transition: var(--origo-transition-all);
 }
+
 button:empty {
-  padding: 0;
+  padding-inline: 0;
 }
+
 button:hover:not(:disabled) {
   background-color: var(--origo-color-surface-primary-hover);
   box-shadow: var(--origo-shadow-lg);
 }
+
 button:active:not(:disabled) {
   background-color: var(--origo-color-surface-primary-active);
 }
+
 button:focus-visible {
   outline: var(--origo-outline-width, 2px) solid var(--origo-color-focus);
   outline-offset: var(--origo-outline-width, 2px);
 }
+
 button:disabled {
   cursor: not-allowed;
   opacity: var(--origo-opacity-disabled);

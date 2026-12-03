@@ -57,7 +57,17 @@ describe('DropzoneComponent', () => {
       value: { files: [file] },
     });
     component.onDrop(dropEvent as DragEvent);
+    fixture.detectChanges();
 
     expect(component.fileDrop.emit).toHaveBeenCalledWith([file]);
+    const root = fixture.nativeElement.shadowRoot ?? fixture.nativeElement;
+    const previewName = root.querySelector('.origo-dropzone__file-name');
+    expect(previewName?.textContent?.trim()).toBe('test.txt');
+
+    const removeBtn = root.querySelector('.origo-dropzone__remove-btn') as HTMLButtonElement;
+    removeBtn.click();
+    fixture.detectChanges();
+    expect(component.files().length).toBe(0);
+    expect(root.querySelector('.origo-dropzone__preview-list')).toBeNull();
   });
 });

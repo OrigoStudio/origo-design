@@ -66,7 +66,16 @@ describe('FileInputComponent', () => {
       value: [file],
     });
     inputElement.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
 
     expect(component.fileSelect.emit).toHaveBeenCalledWith([file]);
+    const previewName = root.querySelector('.origo-file-input__file-name');
+    expect(previewName?.textContent?.trim()).toBe('test.txt');
+
+    const removeBtn = root.querySelector('.origo-file-input__remove-btn') as HTMLButtonElement;
+    removeBtn.click();
+    fixture.detectChanges();
+    expect(component.files.length).toBe(0);
+    expect(root.querySelector('.origo-file-input__preview-list')).toBeNull();
   });
 });

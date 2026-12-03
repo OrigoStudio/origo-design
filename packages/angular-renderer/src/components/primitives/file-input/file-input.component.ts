@@ -10,11 +10,18 @@ import {
   computed,
   inject,
   ElementRef,
+  signal,
+  DestroyRef,
 } from '@angular/core';
 import { InteractionContract } from '@origostudio/core';
 import { OrigoAdapter, coerceContractProps } from '../../../adapters/web/adapter';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { HttpClient, HttpEventType } from '@angular/common/http';
+import {
+  FilePreviewItem,
+  buildFilePreviewItems,
+  revokeFilePreviewUrls,
+} from './file-preview-utils';
 
 export interface FileInputProps {
   permissions?: Record<string, string>;
@@ -79,6 +86,7 @@ export class FileInputComponent implements OrigoAdapter<FileInputProps>, Control
   uploadError = output<unknown>();
 
   private http = inject(HttpClient, { optional: true });
+  private destroyRef = inject(DestroyRef);
 
   protected props = computed(() => {
     return coerceContractProps<FileInputProps>(
@@ -95,7 +103,27 @@ export class FileInputComponent implements OrigoAdapter<FileInputProps>, Control
   computedAriaDescribedBy = computed(() => this.props()?.['aria-describedby'] || null);
 
   disabled = false;
-  files: File[] = [];
+  private readonly filesSignal = signal<File[]>([]);
+  readonly previewItems = signal<FilePreviewItem[]>([]);
+
+  get files(): File[] {
+    return this.filesSignal();
+  }
+
+  set files(next: File[]) {
+    this.updateFilesState(next);
+  }
+
+  constructor() {
+    this.destroyRef.onDestroy(() => {
+      revokeFilePreviewUrls(this.previewItems());
+    });
+  }
+
+  private updateFilesState(next: File[]) {
+    this.filesSignal.set(next);
+    this.previewItems.update(prev => buildFilePreviewItems(next, prev));
+  }
 
   // eslint-disable-next-line @typescript-eslint/no-empty-function
   private onChange: (value: File[]) => void = () => {};

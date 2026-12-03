@@ -2,7 +2,10 @@ export * from './lib/theme.provider';
 export * from './lib/renderer.component';
 export * from './lib/renderer.tokens';
 export { coerceContractProps, AdapterPipelineService } from './adapters/web/adapter';
-export type { OrigoAdapter, ContainerComponent } from './adapters/web/adapter';
+export type {
+  OrigoAdapter,
+  ContainerComponent as ContainerComponentInterface,
+} from './adapters/web/adapter';
 export * from './components/primitives/vbox/vbox.component';
 export * from './components/primitives/text-input/text-input.component';
 export * from './components/primitives/button/button.component';
@@ -17,6 +20,8 @@ export * from './components/primitives/combobox/combobox.component';
 export * from './components/primitives/checkbox/checkbox.component';
 export * from './components/primitives/radio-group/radio-group.component';
 export * from './components/primitives/textarea/textarea.component';
+export * from './components/primitives/switch/switch.component';
+export * from './components/primitives/chip/chip.component';
 export * from './components/primitives/hbox/hbox.component';
 export * from './components/primitives/label/label.component';
 export * from './components/primitives/form-field/form-field.component';

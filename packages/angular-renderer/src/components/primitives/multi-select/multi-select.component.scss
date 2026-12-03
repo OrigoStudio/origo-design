@@ -13,6 +13,10 @@
   width: 100%;
 }
 
+:host(:focus-within) {
+  z-index: 30;
+}
+
 .origo-multi-select__wrapper {
   display: flex;
   flex-direction: column;
@@ -28,13 +32,14 @@
 .origo-multi-select__trigger {
   box-sizing: border-box;
   width: 100%;
-  min-height: 2.5rem;
+  min-block-size: 2.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: var(--origo-color-surface-background);
+  background-color: var(--origo-color-surface-default, var(--origo-color-surface-background));
   color: var(--origo-color-text-primary);
-  padding: var(--origo-spacing-container-padding);
+  padding-block: var(--origo-space-xs, 0.25rem);
+  padding-inline: var(--origo-space-md, 0.75rem);
   border: var(--origo-border-width-default) solid var(--origo-color-border-default);
   border-radius: var(--origo-radius-sm);
   box-shadow: var(--origo-shadow-sm);
@@ -44,11 +49,11 @@
   cursor: pointer;
   transition: all var(--origo-duration-fast) ease-in-out;
 
-  &:hover:not(:disabled) {
+  &:hover:not(.origo-multi-select__trigger--disabled) {
     border-color: var(--origo-color-border-hover);
   }
 
-  &:active:not(:disabled) {
+  &:active:not(.origo-multi-select__trigger--disabled) {
     border-color: var(--origo-color-border-active);
   }
 
@@ -59,7 +64,7 @@
     border-color: var(--origo-color-focus);
   }
 
-  &:disabled {
+  &.origo-multi-select__trigger--disabled {
     cursor: not-allowed;
     opacity: var(--origo-opacity-disabled);
     background-color: var(--origo-color-surface-disabled);
@@ -142,18 +147,22 @@
 
 .origo-multi-select__dropdown {
   position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  margin-top: var(--origo-spacing-xs);
+  inset-block-start: 100%;
+  inset-inline: 0;
+  z-index: 1050;
+  margin-block-start: var(--origo-spacing-xs);
   box-sizing: border-box;
-  background-color: var(--origo-color-surface-background);
+  background-color: var(--origo-color-surface-overlay, var(--origo-color-surface-default));
   border: var(--origo-border-width-default) solid var(--origo-color-border-default);
   border-radius: var(--origo-radius-sm);
-  box-shadow: var(--origo-shadow-md);
-  max-height: 16rem;
+  box-shadow: var(--origo-shadow-lg, var(--origo-shadow-md));
+  max-block-size: 16rem;
   overflow-y: auto;
+}
+
+.origo-multi-select__filter-container {
+  padding: var(--origo-spacing-xs);
+  border-block-end: var(--origo-border-width-default) solid var(--origo-color-border-default);
 }
 
 .origo-multi-select__filter-input {
@@ -218,6 +227,7 @@
 
 .origo-multi-select__checkbox {
   margin: 0;
+  pointer-events: none;
   accent-color: var(--origo-color-focus);
 }
 

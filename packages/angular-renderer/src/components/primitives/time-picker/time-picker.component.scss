@@ -1,65 +1,123 @@
 :host {
   display: block;
   position: relative;
-  font-family: var(--origo-typography-body-font-family);
+  z-index: 1;
+  font-family: var(--origo-typography-input-font-family, var(--origo-typography-body-font-family));
+}
+
+:host(:focus-within) {
+  z-index: 40;
+}
+
+.origo-time-picker-wrapper {
+  position: relative;
+  inline-size: 100%;
 }
 
 .origo-time-picker__input {
-  width: 100%;
-  padding: var(--origo-spacing-sm) var(--origo-spacing-md);
-  border: 1px solid var(--origo-color-neutral-300);
-  border-radius: var(--origo-border-radius-md);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 2.5rem;
+  padding-block: var(--origo-space-sm, 0.5rem);
+  padding-inline: var(--origo-space-md, 0.75rem);
+  border: var(--origo-border-width-default, 1px) solid var(--origo-color-border-default);
+  border-radius: var(--origo-radius-sm, 0.375rem);
+  box-shadow: var(--origo-shadow-sm);
   background-color: var(--origo-color-surface-default);
+  color: var(--origo-color-text-primary);
+  font-family: inherit;
+  font-size: var(--origo-typography-input-font-size, 0.9375rem);
   cursor: pointer;
+  transition:
+    border-color var(--origo-duration-fast, 150ms) ease,
+    box-shadow var(--origo-duration-fast, 150ms) ease;
+
+  &:hover:not(:disabled) {
+    border-color: var(--origo-color-border-hover);
+  }
+
+  &:focus,
+  &:focus-visible {
+    outline: var(--origo-border-width-thick, 2px) solid var(--origo-color-focus);
+    outline-offset: var(--origo-border-offset-negative, -2px);
+    border-color: var(--origo-color-focus);
+  }
 }
 
 .origo-time-picker__overlay {
   position: absolute;
-  top: calc(100% + var(--origo-spacing-xs));
-  left: 0;
-  z-index: 1000;
-  background: var(--origo-color-surface-default);
-  border: 1px solid var(--origo-color-neutral-200);
-  border-radius: var(--origo-border-radius-md);
-  box-shadow: var(--origo-shadow-md);
-  padding: var(--origo-spacing-sm);
+  inset-block-start: calc(100% + var(--origo-space-xs, 0.25rem));
+  inset-inline-start: 0;
+  z-index: 1050;
+  min-inline-size: 13rem;
+  background: var(--origo-color-surface-overlay, var(--origo-color-surface-default));
+  color: var(--origo-color-text-primary);
+  border: var(--origo-border-width-default, 1px) solid var(--origo-color-border-default);
+  border-radius: var(--origo-radius-md, 0.5rem);
+  box-shadow: var(--origo-shadow-lg, var(--origo-shadow-md));
+  padding: var(--origo-space-sm, 0.5rem);
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
 }
 
 .origo-time-picker__columns {
   display: flex;
-  gap: var(--origo-spacing-sm);
-  height: 200px;
+  gap: var(--origo-space-xs, 0.25rem);
+  block-size: 13rem;
 }
 
 .origo-time-picker__column {
   overflow-y: auto;
   flex: 1;
-  border-right: 1px solid var(--origo-color-neutral-200);
+  padding-inline-end: var(--origo-space-2xs, 0.125rem);
+  border-inline-end: 1px solid var(--origo-color-border-subtle);
 }
+
 .origo-time-picker__column:last-child {
-  border-right: none;
+  padding-inline-end: 0;
+  border-inline-end: none;
 }
 
 .origo-time-picker__option {
-  padding: var(--origo-spacing-sm);
+  padding-block: var(--origo-space-xs, 0.375rem);
+  padding-inline: var(--origo-space-sm, 0.5rem);
+  border-radius: var(--origo-radius-sm, 0.375rem);
+  font-size: var(--origo-font-size-sm, 0.875rem);
   text-align: center;
   cursor: pointer;
+  transition: background-color var(--origo-duration-fast, 150ms) ease;
 }
 
 .origo-time-picker__option:hover {
-  background-color: var(--origo-color-neutral-100);
+  background-color: var(--origo-color-surface-hover);
 }
 
 .origo-time-picker__option--selected {
-  background-color: var(--origo-color-primary-main);
-  color: var(--origo-color-surface-default);
+  background-color: var(--origo-color-surface-primary);
+  color: var(--origo-color-on-solid, #ffffff);
+  font-weight: var(--origo-font-weight-semibold, 600);
 }
 
 .origo-time-picker__actions {
-  margin-top: var(--origo-spacing-sm);
-  text-align: right;
-  border-top: 1px solid var(--origo-color-neutral-200);
-  padding-top: var(--origo-spacing-sm);
+  margin-block-start: var(--origo-space-sm, 0.5rem);
+  text-align: end;
+  border-block-start: 1px solid var(--origo-color-border-subtle);
+  padding-block-start: var(--origo-space-sm, 0.5rem);
+
+  button {
+    background-color: var(--origo-color-surface-primary);
+    color: var(--origo-color-on-solid, #ffffff);
+    border: none;
+    border-radius: var(--origo-radius-sm, 0.375rem);
+    padding-block: 0.375rem;
+    padding-inline: 0.875rem;
+    font-size: var(--origo-font-size-xs, 0.75rem);
+    font-weight: var(--origo-font-weight-semibold, 600);
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--origo-color-surface-primary-hover);
+    }
+  }
 }

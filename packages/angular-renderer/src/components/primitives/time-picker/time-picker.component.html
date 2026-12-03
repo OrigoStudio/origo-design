@@ -19,6 +19,7 @@
           @for (hour of hours(); track hour) {
             <div
               role="option"
+              tabindex="-1"
               class="origo-time-picker__option"
               [class.origo-time-picker__option--selected]="isSelectedHour(hour)"
               [attr.aria-selected]="isSelectedHour(hour)"
@@ -32,6 +33,7 @@
           @for (minute of minutes(); track minute) {
             <div
               role="option"
+              tabindex="-1"
               class="origo-time-picker__option"
               [class.origo-time-picker__option--selected]="isSelectedMinute(minute)"
               [attr.aria-selected]="isSelectedMinute(minute)"
@@ -46,6 +48,7 @@
             @for (period of periods(); track period) {
               <div
                 role="option"
+                tabindex="-1"
                 class="origo-time-picker__option"
                 [class.origo-time-picker__option--selected]="isSelectedPeriod(period)"
                 [attr.aria-selected]="isSelectedPeriod(period)"

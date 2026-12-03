@@ -1,24 +1,61 @@
-<div
-  class="origo-dropzone__wrapper"
-  [class.origo-dropzone--dragging]="isDragging()"
-  [class.origo-dropzone--disabled]="disabled"
-  (dragover)="onDragOver($event)"
-  (dragleave)="onDragLeave($event)"
-  (drop)="onDrop($event)"
-  (click)="inputEl.click()"
->
-  <input
-    #inputEl
-    type="file"
-    class="origo-dropzone__input"
-    [multiple]="computedMultiple()"
-    [accept]="computedAccept()"
-    [disabled]="disabled"
-    (change)="onFileChange($event)"
-    (focus)="onFocus($event)"
-    (blur)="onBlur($event)"
-  />
-  <div class="origo-dropzone__content">
-    <ng-container #vc></ng-container>
+<div class="origo-dropzone__container">
+  <div
+    class="origo-dropzone__wrapper"
+    [class.origo-dropzone--dragging]="isDragging()"
+    [class.origo-dropzone--disabled]="disabled"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave($event)"
+    (drop)="onDrop($event)"
+    (click)="inputEl.click()"
+  >
+    <input
+      #inputEl
+      type="file"
+      class="origo-dropzone__input"
+      [multiple]="computedMultiple()"
+      [accept]="computedAccept()"
+      [disabled]="disabled"
+      (change)="onFileChange($event)"
+      (focus)="onFocus($event)"
+      (blur)="onBlur($event)"
+    />
+    <div class="origo-dropzone__content">
+      <div class="origo-dropzone__prompt">
+        <span class="origo-dropzone__icon" aria-hidden="true">☁️</span>
+        <span class="origo-dropzone__prompt-text"
+          >Drag &amp; drop files here, or click to browse</span
+        >
+        @if (computedAccept() !== '*/*') {
+          <span class="origo-dropzone__accept">Accepted: {{ computedAccept() }}</span>
+        }
+      </div>
+      <ng-container #vc></ng-container>
+    </div>
   </div>
+
+  @if (previewItems().length > 0) {
+    <ul class="origo-dropzone__preview-list" aria-label="Uploaded files">
+      @for (item of previewItems(); track item.name + '-' + $index) {
+        <li class="origo-dropzone__preview-item">
+          @if (item.isImage && item.previewUrl) {
+            <img [src]="item.previewUrl" [alt]="item.name" class="origo-dropzone__thumb" />
+          } @else {
+            <span class="origo-dropzone__file-icon" aria-hidden="true">📄</span>
+          }
+          <div class="origo-dropzone__file-meta">
+            <span class="origo-dropzone__file-name">{{ item.name }}</span>
+            <span class="origo-dropzone__file-size">{{ item.sizeLabel }}</span>
+          </div>
+          <button
+            type="button"
+            class="origo-dropzone__remove-btn"
+            [attr.aria-label]="'Remove ' + item.name"
+            (click)="removeFile(item.file, $event)"
+          >
+            ✕
+          </button>
+        </li>
+      }
+    </ul>
+  }
 </div>

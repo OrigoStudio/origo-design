@@ -1,13 +1,42 @@
 <div class="origo-file-input__wrapper">
-  <input
-    #inputEl
-    type="file"
-    [multiple]="computedMultiple()"
-    [accept]="computedAccept()"
-    [disabled]="disabled"
-    (change)="onFileChange($event)"
-    (focus)="onFocus($event)"
-    (blur)="onBlur($event)"
-  />
+  <div class="origo-file-input__control">
+    <input
+      #inputEl
+      type="file"
+      [multiple]="computedMultiple()"
+      [accept]="computedAccept()"
+      [disabled]="disabled"
+      (change)="onFileChange($event)"
+      (focus)="onFocus($event)"
+      (blur)="onBlur($event)"
+    />
+  </div>
+
+  @if (previewItems().length > 0) {
+    <ul class="origo-file-input__preview-list" aria-label="Selected files">
+      @for (item of previewItems(); track item.name + '-' + $index) {
+        <li class="origo-file-input__preview-item">
+          @if (item.isImage && item.previewUrl) {
+            <img [src]="item.previewUrl" [alt]="item.name" class="origo-file-input__thumb" />
+          } @else {
+            <span class="origo-file-input__file-icon" aria-hidden="true">📄</span>
+          }
+          <div class="origo-file-input__file-meta">
+            <span class="origo-file-input__file-name">{{ item.name }}</span>
+            <span class="origo-file-input__file-size">{{ item.sizeLabel }}</span>
+          </div>
+          <button
+            type="button"
+            class="origo-file-input__remove-btn"
+            [attr.aria-label]="'Remove ' + item.name"
+            (click)="removeFile(item.file)"
+          >
+            ✕
+          </button>
+        </li>
+      }
+    </ul>
+  }
+
   <ng-container #vc></ng-container>
 </div>

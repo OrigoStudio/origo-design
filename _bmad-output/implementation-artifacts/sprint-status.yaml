@@ -41,7 +41,7 @@
 # - Retrospective appends its action items to action_items; sprint-status surfaces open ones
 
 generated: 2026-10-07T19:00:21+05:30
-last_updated: 2026-10-16T22:18:00+05:30
+last_updated: 2026-12-03T20:15:00+05:30
 project: origo-design
 project_key: NOKEY
 tracking_system: file-system
@@ -63,7 +63,8 @@ development_status:
   2-3-messaging-and-notification-components: done
   2-4-status-and-loading-indicators: done
   2-5-utility-and-interaction-behaviors: done
-  epic-2-retrospective: optional
+  epic-2-retrospective: done
+  retro-2-living-admin-template-showcase: review
   epic-3: backlog
   3-1-media-and-asset-viewers: backlog
   3-2-standard-charts-and-dashboards: backlog
@@ -110,3 +111,39 @@ action_items:
     action: 'Prototype/Standardize Angular Overlay & Portal architecture for ShadowDOM'
     owner: 'Charlie'
     status: done
+  - epic: 2
+    action: 'Bootstrap Living Admin Template Showcase covering Epic 1 (Login/Registration forms) & Epic 2 primitives with Light/Dark/RTL switching'
+    owner: 'Charlie, Elena'
+    status: in-progress
+  - epic: 2
+    action: 'Wire blockScroll support in OrigoOverlayService and DialogComponent (resolving Story 2.2 deferred debt)'
+    owner: 'Charlie'
+    status: open
+  - epic: 2
+    action: 'Complete Epic 3 Technical Spike for Canvas/SVG token bridging in Shadow DOM, strict CSP PDFViewer, and reflow-free drag-and-drop'
+    owner: 'Charlie, Winston'
+    status: open
+  - epic: 2
+    action: 'Add automated SCSS Zero-Literal & CSS Logical Property lint check to CI/lint pipeline'
+    owner: 'Dana'
+    status: open
+  - epic: 2
+    action: 'Update Definition of Done (docs/definition-of-done.md) to require Living Admin Template updates for every Epic 3+ story'
+    owner: 'Alice'
+    status: open
+  - epic: 2
+    action: 'Update Component Invariants Guide (docs/guidelines/component-invariants.md) with optional viewChild(vc), :host([hidden]), effect() hygiene, and DestroyRef listener cleanup'
+    owner: 'Elena'
+    status: open
+  - epic: 2
+    action: 'Update Epic 8 (epics.md Stories 8.1 & 8.2) to mandate full per-component prop/event docs and version-wise component update tracking'
+    owner: 'Alice'
+    status: open
+  - epic: 2
+    action: 'Wire Playwright browser smoke & axe-core checks against Living Admin Template routes'
+    owner: 'Dana'
+    status: open
+  - epic: 2
+    action: 'Conduct visual sign-off on Epics 1 & 2 via Living Admin Template and cut post-Epic 2 package release before Story 3.1'
+    owner: 'Patel'
+    status: open

@@ -1,5 +1,10 @@
 <div class="origo-rich-text-editor__wrapper" [class.origo-rich-text-editor--disabled]="disabled">
-  <div class="origo-rich-text-editor__toolbar" *ngIf="computedToolbar().length > 0">
+  <div
+    class="origo-rich-text-editor__toolbar"
+    role="toolbar"
+    aria-label="Formatting toolbar"
+    *ngIf="computedToolbar().length > 0"
+  >
     <button
       *ngFor="let btn of computedToolbar()"
       (mousedown)="$event.preventDefault()"
@@ -7,8 +12,20 @@
       [disabled]="disabled"
       type="button"
       class="origo-rich-text-editor__toolbar-btn"
+      [class.origo-rich-text-editor__toolbar-btn--active]="isCommandActive(btn)"
+      [attr.aria-pressed]="isCommandActive(btn)"
+      [attr.aria-label]="getButtonTitle(btn)"
+      [title]="getButtonTitle(btn)"
     >
-      {{ btn }}
+      <span
+        class="origo-rich-text-editor__glyph"
+        [class.origo-rich-text-editor__glyph--bold]="btn === 'bold'"
+        [class.origo-rich-text-editor__glyph--italic]="btn === 'italic'"
+        [class.origo-rich-text-editor__glyph--underline]="btn === 'underline'"
+        aria-hidden="true"
+        >{{ getButtonGlyph(btn) }}</span
+      >
+      <span class="origo-rich-text-editor__btn-label">{{ getButtonTitle(btn) }}</span>
     </button>
   </div>
   <div
@@ -18,6 +35,8 @@
     (input)="onInput($event)"
     (focus)="onFocus($event)"
     (blur)="onBlur($event)"
+    (mouseup)="syncSelectionState()"
+    (keyup)="syncSelectionState()"
   ></div>
   <ng-container #vc></ng-container>
 </div>

@@ -59,4 +59,37 @@ describe('RichTextEditorComponent', () => {
 
     expect(contentElement.innerHTML).toBe('<b>Hello</b>');
   });
+
+  it('should flush pending writeValue before mount and toggle bold formatting on selection', () => {
+    componentRef.setInput('contract', { id: 'rte-fmt', type: 'RichTextEditor', props: {} });
+    component.writeValue('<p>Hello World</p>');
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement.shadowRoot ?? fixture.nativeElement;
+    const contentElement = root.querySelector('.origo-rich-text-editor__content') as HTMLElement;
+    expect(contentElement.innerHTML).toBe('<p>Hello World</p>');
+
+    const textNode = contentElement.firstChild?.firstChild as Text;
+    const range = document.createRange();
+    range.setStart(textNode, 0);
+    range.setEnd(textNode, 5);
+    const selSpy = jest.spyOn(window, 'getSelection').mockReturnValue({
+      rangeCount: 1,
+      getRangeAt: () => range,
+      removeAllRanges: jest.fn(),
+      addRange: jest.fn(),
+    } as unknown as Selection);
+
+    component.execCommand('bold');
+    fixture.detectChanges();
+    expect(contentElement.innerHTML).toContain('<b>Hello</b>');
+
+    const boldText = contentElement.querySelector('b')?.firstChild as Text;
+    range.setStart(boldText, 0);
+    range.setEnd(boldText, 5);
+    component.execCommand('bold');
+    fixture.detectChanges();
+    expect(contentElement.innerHTML).not.toContain('<b>');
+    selSpy.mockRestore();
+  });
 });

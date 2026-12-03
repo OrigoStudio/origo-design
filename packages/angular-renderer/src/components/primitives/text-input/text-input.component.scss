@@ -14,7 +14,10 @@ input {
   width: 100%;
   background-color: var(--origo-color-surface-background);
   color: var(--origo-color-text-primary);
-  padding: var(--origo-spacing-container-padding);
+  padding-block: var(--origo-space-sm, 0.5rem);
+  padding-inline: var(--origo-space-md, 0.75rem);
+  min-block-size: 2.5rem;
+  box-sizing: border-box;
   border: var(--origo-border-width-default) solid var(--origo-color-border-default);
   border-radius: var(--origo-radius-sm);
   box-shadow: var(--origo-shadow-sm);

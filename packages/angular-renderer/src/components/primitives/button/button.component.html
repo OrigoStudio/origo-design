@@ -10,7 +10,9 @@
     <span class="origo-spinner"></span>
   }
   @if (computedIcon() && computedIconPosition() !== 'right') {
-    <span [class]="'origo-icon origo-icon-' + computedIcon()"></span>
+    <span [class]="'origo-icon origo-icon-' + computedIcon()" aria-hidden="true">{{
+      computedIcon()
+    }}</span>
   }
   <span class="origo-button-label">{{ computedLabel() }}</span>
   @if (computedBadge()) {
@@ -19,6 +21,8 @@
     }}</span>
   }
   @if (computedIcon() && computedIconPosition() === 'right') {
-    <span [class]="'origo-icon origo-icon-' + computedIcon()"></span>
+    <span [class]="'origo-icon origo-icon-' + computedIcon()" aria-hidden="true">{{
+      computedIcon()
+    }}</span>
   }
 </button>

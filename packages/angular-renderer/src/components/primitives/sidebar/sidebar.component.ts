@@ -82,11 +82,10 @@ export class SidebarComponent implements OrigoAdapter<SidebarProps> {
         item => item != null && item.key != null && item.label != null && item.outcomeRef != null
       )
       .map(item => {
+        const plainLabel = String(item.label).replace(/[<>]/g, '');
         return {
           key: String(item.key),
-          label:
-            this.sanitizer.sanitize(SecurityContext.HTML, String(item.label)) ||
-            String(item.label).replace(/[<>]/g, ''),
+          label: plainLabel,
           icon: item.icon
             ? this.sanitizer.sanitize(SecurityContext.HTML, String(item.icon)) ||
               String(item.icon).replace(/[<>]/g, '')

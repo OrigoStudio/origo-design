@@ -245,4 +245,43 @@ describe('SliderComponent', () => {
     expect(tooltip).toBeTruthy();
     expect(tooltip.textContent).toContain('75');
   });
+
+  it('should emit valueChange during thumb pointer drag and pointerup in single and range modes', () => {
+    const valueChangeSpy = jest.fn();
+    component.valueChange.subscribe(valueChangeSpy);
+
+    fixture.componentRef.setInput('contract', {
+      id: 'slider-drag-range',
+      type: 'RangeSlider',
+      props: {
+        range: true,
+        value: [20, 75],
+        min: 0,
+        max: 100,
+        step: 5,
+      },
+    } as InteractionContract<SliderProps>);
+
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement.shadowRoot ?? fixture.nativeElement;
+    const track = root.querySelector('.origo-slider__track') as HTMLElement;
+    const thumbs = Array.from(root.querySelectorAll('[role="slider"]')) as HTMLElement[];
+
+    jest.spyOn(track, 'getBoundingClientRect').mockReturnValue({
+      left: 0,
+      right: 200,
+      width: 200,
+      top: 0,
+      bottom: 20,
+      height: 20,
+    } as DOMRect);
+
+    thumbs[0].dispatchEvent(new PointerEvent('pointerdown', { clientX: 40, bubbles: true }));
+    document.dispatchEvent(new PointerEvent('pointermove', { clientX: 20 }));
+    expect(valueChangeSpy).toHaveBeenCalledWith([10, 75]);
+
+    document.dispatchEvent(new PointerEvent('pointerup', { clientX: 20 }));
+    expect(valueChangeSpy).toHaveBeenLastCalledWith([10, 75]);
+  });
 });

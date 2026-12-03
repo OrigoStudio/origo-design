@@ -11,12 +11,18 @@ import {
   signal,
   inject,
   ElementRef,
+  DestroyRef,
 } from '@angular/core';
 import { InteractionContract } from '@origostudio/core';
 import { OrigoAdapter, coerceContractProps } from '../../../adapters/web/adapter';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpEventType } from '@angular/common/http';
+import {
+  FilePreviewItem,
+  buildFilePreviewItems,
+  revokeFilePreviewUrls,
+} from '../file-input/file-preview-utils';
 
 export interface DropzoneProps {
   permissions?: Record<string, string>;
@@ -84,6 +90,7 @@ export class DropzoneComponent implements OrigoAdapter<DropzoneProps>, ControlVa
   uploadError = output<unknown>();
 
   private http = inject(HttpClient, { optional: true });
+  private destroyRef = inject(DestroyRef);
 
   protected props = computed(() => {
     return coerceContractProps<DropzoneProps>(
@@ -101,7 +108,19 @@ export class DropzoneComponent implements OrigoAdapter<DropzoneProps>, ControlVa
 
   disabled = false;
   files = signal<File[]>([]);
+  readonly previewItems = signal<FilePreviewItem[]>([]);
   isDragging = signal<boolean>(false);
+
+  constructor() {
+    this.destroyRef.onDestroy(() => {
+      revokeFilePreviewUrls(this.previewItems());
+    });
+  }
+
+  private updateFilesState(next: File[]) {
+    this.files.set(next);
+    this.previewItems.update(prev => buildFilePreviewItems(next, prev));
+  }
 
   // eslint-disable-next-line @typescript-eslint/no-empty-function
   private onChange: (value: File[]) => void = () => {};
@@ -110,13 +129,13 @@ export class DropzoneComponent implements OrigoAdapter<DropzoneProps>, ControlVa
 
   writeValue(obj: unknown): void {
     if (!obj) {
-      this.files.set([]);
+      this.updateFilesState([]);
       const inputEl = this.inputRef()?.nativeElement;
       if (inputEl) inputEl.value = '';
     } else if (Array.isArray(obj)) {
-      this.files.set(obj);
+      this.updateFilesState(obj);
     } else {
-      this.files.set([obj as File]);
+      this.updateFilesState([obj as File]);
     }
   }
 
@@ -216,7 +235,7 @@ export class DropzoneComponent implements OrigoAdapter<DropzoneProps>, ControlVa
     const currentFiles = this.computedMultiple()
       ? [...this.files(), ...validFiles]
       : [...validFiles];
-    this.files.set(currentFiles);
+    this.updateFilesState(currentFiles);
     this.onChange(currentFiles);
 
     if (source === 'drop') {
@@ -240,15 +259,16 @@ export class DropzoneComponent implements OrigoAdapter<DropzoneProps>, ControlVa
     this.blur.emit(event);
   }
 
-  public removeFile(file: File) {
+  public removeFile(file: File, event?: Event) {
+    event?.stopPropagation();
     const updated = this.files().filter(f => f !== file);
-    this.files.set(updated);
+    this.updateFilesState(updated);
     this.onChange(updated);
     this.fileRemove.emit(file);
   }
 
   public clearFiles() {
-    this.files.set([]);
+    this.updateFilesState([]);
     this.onChange([]);
     this.clear.emit();
     const inputEl = this.inputRef()?.nativeElement;
