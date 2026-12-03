@@ -1,10 +1,11 @@
 <div class="origo-multi-select__wrapper">
   <div class="origo-multi-select__control">
-    <button
-      type="button"
+    <div
       class="origo-multi-select__trigger"
+      [class.origo-multi-select__trigger--disabled]="computedDisabled()"
       [id]="contract().id + '-trigger'"
       role="combobox"
+      [attr.tabindex]="computedDisabled() ? -1 : 0"
       [attr.aria-expanded]="isOpen()"
       [attr.aria-haspopup]="'listbox'"
       [attr.aria-controls]="isOpen() ? contract().id + '-listbox' : null"
@@ -15,7 +16,7 @@
       [attr.aria-required]="computedRequired() ? 'true' : null"
       [attr.aria-label]="computedAriaLabel()"
       [attr.aria-describedby]="computedAriaDescribedBy()"
-      [disabled]="computedDisabled()"
+      [attr.aria-disabled]="computedDisabled() ? 'true' : null"
       (click)="toggleOpen()"
       (keydown)="onKeydown($event)"
     >
@@ -63,7 +64,7 @@
         }
         <span class="origo-multi-select__arrow" aria-hidden="true">▼</span>
       </span>
-    </button>
+    </div>
   </div>
 
   @if (isOpen()) {
@@ -75,7 +76,7 @@
       [attr.aria-label]="computedAriaLabel()"
     >
       @if (computedFilter()) {
-        <div class="origo-select__filter-container">
+        <div class="origo-multi-select__filter-container">
           <input
             type="text"
             class="origo-multi-select__filter-input"

@@ -216,6 +216,29 @@ describe('ToastComponent', () => {
     expect(document.querySelector('.origo-overlay-pane--toast')).toBeNull();
   });
 
+  it('should keep displaying multiple toasts even when outside clicks occur between triggers', () => {
+    fixture.componentRef.setInput('contract', {
+      id: 'test-toast-outside-click',
+      type: 'Toast',
+      props: {},
+    });
+    fixture.detectChanges();
+
+    toastService.info('Info Toast', 'First notification');
+    fixture.detectChanges();
+    expect(document.querySelectorAll('.origo-toast__item').length).toBe(1);
+
+    // Simulate clicking another trigger button outside the toast overlay
+    document.body.click();
+    toastService.success('Success Toast', 'Second notification');
+    fixture.detectChanges();
+
+    const items = document.querySelectorAll('.origo-toast__item');
+    expect(items.length).toBe(2);
+    expect(items[0].classList.contains('origo-toast__item--info')).toBe(true);
+    expect(items[1].classList.contains('origo-toast__item--success')).toBe(true);
+  });
+
   it('should safely execute without errors on SSR server platform', () => {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({

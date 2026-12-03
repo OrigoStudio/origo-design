@@ -11,6 +11,9 @@ import {
   inject,
   ElementRef,
   SecurityContext,
+  signal,
+  effect,
+  untracked,
 } from '@angular/core';
 import { InteractionContract } from '@origostudio/core';
 import { OrigoAdapter, coerceContractProps } from '../../../adapters/web/adapter';
@@ -85,8 +88,25 @@ export class RichTextEditorComponent
   computedAriaDescribedBy = computed(() => this.props()?.['aria-describedby'] || null);
 
   disabled = false;
+  activeFormats = signal<Record<string, boolean>>({});
+  private pendingHtml: string | null = null;
+  private savedRange: Range | null = null;
 
   private sanitizer = inject(DomSanitizer);
+
+  constructor() {
+    effect(() => {
+      const el = this.contentRef()?.nativeElement;
+      untracked(() => {
+        if (el && this.pendingHtml !== null) {
+          if (el.innerHTML !== this.pendingHtml) {
+            el.innerHTML = this.pendingHtml;
+          }
+          this.pendingHtml = null;
+        }
+      });
+    });
+  }
 
   // eslint-disable-next-line @typescript-eslint/no-empty-function
   private onChange: (value: string) => void = () => {};
@@ -96,10 +116,12 @@ export class RichTextEditorComponent
   writeValue(obj: unknown): void {
     const val = typeof obj === 'string' ? obj : '';
     const safeHtml = this.sanitizer.sanitize(SecurityContext.HTML, val) || '';
+    this.pendingHtml = safeHtml;
 
     const el = this.contentRef()?.nativeElement;
     if (el && el.innerHTML !== safeHtml) {
       el.innerHTML = safeHtml;
+      this.pendingHtml = null;
     }
   }
 
@@ -119,9 +141,11 @@ export class RichTextEditorComponent
     if (this.disabled) return;
     const target = event.target as HTMLElement;
     this.onChange(target.innerHTML);
+    this.syncSelectionState();
   }
 
   onFocus(event: FocusEvent) {
+    this.syncSelectionState();
     this.focus.emit(event);
   }
 
@@ -130,36 +154,209 @@ export class RichTextEditorComponent
     this.blur.emit(event);
   }
 
+  syncSelectionState() {
+    const el = this.contentRef()?.nativeElement;
+    if (!el) return;
+    const range = this.resolveActiveRange(el);
+    if (range) {
+      this.savedRange = range.cloneRange();
+      this.activeFormats.set({
+        bold: this.hasAncestorTag(range.commonAncestorContainer, el, ['b', 'strong']),
+        italic: this.hasAncestorTag(range.commonAncestorContainer, el, ['i', 'em']),
+        underline: this.hasAncestorTag(range.commonAncestorContainer, el, ['u']),
+      });
+    }
+  }
+
+  isCommandActive(command: string): boolean {
+    return !!this.activeFormats()[command];
+  }
+
+  getButtonGlyph(command: string): string {
+    switch (command) {
+      case 'bold':
+        return 'B';
+      case 'italic':
+        return 'I';
+      case 'underline':
+        return 'U';
+      default:
+        return command.slice(0, 1).toUpperCase();
+    }
+  }
+
+  getButtonTitle(command: string): string {
+    return command.charAt(0).toUpperCase() + command.slice(1);
+  }
+
+  private hasAncestorTag(node: Node | null, boundary: HTMLElement, tags: string[]): boolean {
+    let curr: Node | null = node;
+    while (curr && curr !== boundary) {
+      if (curr.nodeType === Node.ELEMENT_NODE) {
+        const tag = (curr as Element).tagName.toLowerCase();
+        if (tags.includes(tag)) return true;
+      }
+      curr = curr.parentNode;
+    }
+    return false;
+  }
+
+  private findClosestFormatAncestor(
+    node: Node | null,
+    boundary: HTMLElement,
+    tags: string[]
+  ): HTMLElement | null {
+    let curr: Node | null = node;
+    while (curr && curr !== boundary) {
+      if (curr.nodeType === Node.ELEMENT_NODE) {
+        const el = curr as HTMLElement;
+        if (tags.includes(el.tagName.toLowerCase())) {
+          return el;
+        }
+      }
+      curr = curr.parentNode;
+    }
+    return null;
+  }
+
+  private resolveActiveRange(el: HTMLElement): Range | null {
+    const rootNode = el.getRootNode() as ShadowRoot & { getSelection?: () => Selection | null };
+    if (typeof rootNode?.getSelection === 'function') {
+      const shadowSel = rootNode.getSelection();
+      if (shadowSel && shadowSel.rangeCount > 0) {
+        const r = shadowSel.getRangeAt(0);
+        if (el.contains(r.commonAncestorContainer)) {
+          return r;
+        }
+      }
+    }
+
+    const winSel = typeof window !== 'undefined' ? window.getSelection() : null;
+    if (winSel) {
+      const composedSel = winSel as Selection & {
+        getComposedRanges?: (options: { shadowRoots: ShadowRoot[] }) => StaticRange[];
+      };
+      if (typeof composedSel.getComposedRanges === 'function' && rootNode instanceof ShadowRoot) {
+        try {
+          const composed = composedSel.getComposedRanges({ shadowRoots: [rootNode] });
+          if (composed.length > 0) {
+            const sr = composed[0];
+            if (el.contains(sr.startContainer) && el.contains(sr.endContainer)) {
+              const range = document.createRange();
+              range.setStart(sr.startContainer, sr.startOffset);
+              range.setEnd(sr.endContainer, sr.endOffset);
+              return range;
+            }
+          }
+        } catch {
+          // Ignore getComposedRanges errors and fall back
+        }
+      }
+
+      if (winSel.rangeCount > 0) {
+        const r = winSel.getRangeAt(0);
+        if (el.contains(r.commonAncestorContainer)) {
+          return r;
+        }
+      }
+    }
+
+    if (this.savedRange && el.contains(this.savedRange.commonAncestorContainer)) {
+      return this.savedRange;
+    }
+    return null;
+  }
+
+  private applySelectionRange(el: HTMLElement, range: Range): void {
+    const rootNode = el.getRootNode() as ShadowRoot & { getSelection?: () => Selection | null };
+    const sel =
+      (typeof rootNode?.getSelection === 'function' ? rootNode.getSelection() : null) ??
+      (typeof window !== 'undefined' ? window.getSelection() : null);
+    if (sel) {
+      try {
+        sel.removeAllRanges();
+        sel.addRange(range);
+      } catch {
+        // Ignore selection errors in headless JSDOM
+      }
+    }
+    this.savedRange = range.cloneRange();
+  }
+
   execCommand(command: string) {
     if (this.disabled) return;
     const el = this.contentRef()?.nativeElement;
     if (!el) return;
 
-    // Custom formatting engine to support Shadow DOM
-    const selection = window.getSelection();
-    if (!selection || selection.rangeCount === 0) return;
+    const range = this.resolveActiveRange(el);
+    el.focus();
+    if (!range) {
+      if (typeof document.execCommand === 'function') {
+        try {
+          document.execCommand(command, false);
+          this.onChange(el.innerHTML);
+          this.syncSelectionState();
+        } catch {
+          // Ignore unsupported execCommand
+        }
+      }
+      return;
+    }
 
-    const range = selection.getRangeAt(0);
-    // Ensure the selection is within our contentEditable
-    if (!el.contains(range.commonAncestorContainer)) return;
-
-    const tagMap: Record<string, string> = {
-      bold: 'b',
-      italic: 'i',
-      underline: 'u',
+    const tagMap: Record<string, { primary: string; aliases: string[] }> = {
+      bold: { primary: 'b', aliases: ['b', 'strong'] },
+      italic: { primary: 'i', aliases: ['i', 'em'] },
+      underline: { primary: 'u', aliases: ['u'] },
     };
-    const tag = tagMap[command];
+    const spec = tagMap[command];
+    if (!spec) return;
 
-    if (tag) {
-      const newNode = document.createElement(tag);
+    const existingWrapper = this.findClosestFormatAncestor(
+      range.commonAncestorContainer,
+      el,
+      spec.aliases
+    );
+
+    if (existingWrapper && !range.collapsed) {
+      // Unwrap formatting tag when full/partial formatted content is toggled off
+      const parent = existingWrapper.parentNode;
+      if (parent) {
+        const firstChild = existingWrapper.firstChild;
+        const lastChild = existingWrapper.lastChild;
+        while (existingWrapper.firstChild) {
+          parent.insertBefore(existingWrapper.firstChild, existingWrapper);
+        }
+        parent.removeChild(existingWrapper);
+        if (firstChild && lastChild) {
+          const newRange = document.createRange();
+          newRange.setStartBefore(firstChild);
+          newRange.setEndAfter(lastChild);
+          this.applySelectionRange(el, newRange);
+        }
+      }
+    } else if (range.collapsed) {
+      // Try native execCommand for collapsed caret inside contentEditable, else insert styled container
+      if (typeof document.execCommand === 'function') {
+        try {
+          document.execCommand(command, false);
+        } catch {
+          // Ignore if unsupported
+        }
+      }
+    } else {
+      const newNode = document.createElement(spec.primary);
       try {
         range.surroundContents(newNode);
       } catch {
-        // Fallback for complex selections
         newNode.appendChild(range.extractContents());
         range.insertNode(newNode);
       }
-      this.onChange(el.innerHTML);
+      const newRange = document.createRange();
+      newRange.selectNodeContents(newNode);
+      this.applySelectionRange(el, newRange);
     }
+
+    this.onChange(el.innerHTML);
+    this.syncSelectionState();
   }
 }

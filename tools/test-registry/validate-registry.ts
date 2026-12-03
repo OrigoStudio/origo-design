@@ -17,6 +17,7 @@ const VALID_PACKAGES = new Set([
   '@origo/playground',
   '@origo/devtools',
   'origo-e2e',
+  'admin-showcase',
   'tools',
   '@origo/docs',
 ]);

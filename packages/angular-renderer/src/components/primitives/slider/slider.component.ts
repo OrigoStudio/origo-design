@@ -6,6 +6,7 @@ import {
   computed,
   signal,
   effect,
+  untracked,
   ViewEncapsulation,
   inject,
   viewChild,
@@ -103,6 +104,7 @@ export class SliderComponent implements OrigoAdapter<SliderProps> {
       const isRange = !!this.props().range;
       const min = this.computedMin();
       const max = this.computedSafeMax();
+      if (untracked(() => this.isDragging())) return;
 
       if (isRange) {
         if (Array.isArray(raw) && raw.length >= 2) {
@@ -325,6 +327,7 @@ export class SliderComponent implements OrigoAdapter<SliderProps> {
       this.cleanupDragListeners();
 
       this.moveListener = (e: PointerEvent) => {
+        const prevVal = this.getCurrentValuePayload();
         const newVal = this.getValueFromPointer(e, this.cachedIsRtl);
         if (type === 'single') {
           this.setSingleValue(newVal, false);
@@ -335,6 +338,9 @@ export class SliderComponent implements OrigoAdapter<SliderProps> {
         }
 
         const currentPayload = this.getCurrentValuePayload();
+        if (!this.areValuesEqual(prevVal, currentPayload)) {
+          this.emitValueChange(currentPayload);
+        }
         this.slide.emit(currentPayload);
         if (contractId) {
           this.experienceAdapter.dispatchCapability(contractId, 'slide', { value: currentPayload });
@@ -346,6 +352,7 @@ export class SliderComponent implements OrigoAdapter<SliderProps> {
         this.isDragging.set(false);
 
         const endVal = this.getCurrentValuePayload();
+        this.emitValueChange(endVal);
         this.slideEnd.emit(endVal);
         if (contractId) {
           this.experienceAdapter.dispatchCapability(contractId, 'slideEnd', { value: endVal });
@@ -432,12 +439,7 @@ export class SliderComponent implements OrigoAdapter<SliderProps> {
     this.currentValue.set(clamped);
 
     if (emitChange) {
-      this.valueChange.emit(clamped);
-      const contractId = this.contract().id;
-      if (contractId) {
-        this.experienceAdapter.updateState(contractId, 'value', clamped);
-        this.experienceAdapter.dispatchCapability(contractId, 'valueChange', { value: clamped });
-      }
+      this.emitValueChange(clamped);
     }
   }
 
@@ -447,13 +449,7 @@ export class SliderComponent implements OrigoAdapter<SliderProps> {
     this.valLower.set(clamped);
 
     if (emitChange) {
-      const payload: [number, number] = [clamped, this.valUpper()];
-      this.valueChange.emit(payload);
-      const contractId = this.contract().id;
-      if (contractId) {
-        this.experienceAdapter.updateState(contractId, 'value', payload);
-        this.experienceAdapter.dispatchCapability(contractId, 'valueChange', { value: payload });
-      }
+      this.emitValueChange([clamped, this.valUpper()]);
     }
   }
 
@@ -463,14 +459,24 @@ export class SliderComponent implements OrigoAdapter<SliderProps> {
     this.valUpper.set(clamped);
 
     if (emitChange) {
-      const payload: [number, number] = [this.valLower(), clamped];
-      this.valueChange.emit(payload);
-      const contractId = this.contract().id;
-      if (contractId) {
-        this.experienceAdapter.updateState(contractId, 'value', payload);
-        this.experienceAdapter.dispatchCapability(contractId, 'valueChange', { value: payload });
-      }
+      this.emitValueChange([this.valLower(), clamped]);
     }
+  }
+
+  private emitValueChange(payload: number | [number, number]) {
+    this.valueChange.emit(payload);
+    const contractId = this.contract().id;
+    if (contractId) {
+      this.experienceAdapter.updateState(contractId, 'value', payload);
+      this.experienceAdapter.dispatchCapability(contractId, 'valueChange', { value: payload });
+    }
+  }
+
+  private areValuesEqual(a: number | [number, number], b: number | [number, number]): boolean {
+    if (Array.isArray(a) && Array.isArray(b)) {
+      return a[0] === b[0] && a[1] === b[1];
+    }
+    return a === b;
   }
 
   private getCurrentValuePayload(): number | [number, number] {

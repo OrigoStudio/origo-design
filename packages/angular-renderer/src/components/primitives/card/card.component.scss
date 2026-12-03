@@ -1,6 +1,12 @@
 :host {
   display: block;
   width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+:host(:focus-within) {
+  z-index: 30;
 }
 
 :host(.origo-card--elevation-sm) .origo-card-container {
@@ -26,7 +32,7 @@
   border-radius: var(--origo-radius-sm);
   border: 1px solid var(--origo-color-border-default);
   background-color: var(--origo-color-surface-background);
-  overflow: hidden;
+  overflow: visible;
   transition:
     box-shadow var(--origo-transition-fast, 0.2s ease-in-out),
     border-color var(--origo-transition-fast, 0.2s ease-in-out),
@@ -45,6 +51,9 @@
 
 .origo-card-image {
   width: 100%;
+  overflow: hidden;
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
 
   img {
     width: 100%;

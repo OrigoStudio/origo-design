@@ -14,6 +14,7 @@ import {
 } from '@angular/core';
 import { InteractionContract } from '@origostudio/core';
 import { OrigoAdapter } from '../../../adapters/web/adapter';
+import { isEventInsideHost } from '../../../adapters/web/dom-utils';
 import { WebExperienceAdapterService } from '../../../adapters/web/experience-adapter.service';
 
 export interface TimePickerProps {
@@ -116,7 +117,7 @@ export class TimePickerComponent implements OrigoAdapter<TimePickerProps> {
 
   @HostListener('document:mousedown', ['$event'])
   onClickOutside(event: MouseEvent) {
-    if (this.isOpen() && !this.elementRef.nativeElement.contains(event.target)) {
+    if (this.isOpen() && !isEventInsideHost(this.elementRef.nativeElement, event)) {
       this.isOpen.set(false);
     }
   }

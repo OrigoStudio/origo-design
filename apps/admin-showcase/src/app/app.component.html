@@ -1,0 +1,62 @@
+<div class="admin-shell">
+  <header class="admin-shell__header" data-testid="showcase-header">
+    <div class="admin-shell__brand">
+      <origo-tooltip [contract]="collapseTooltipContract">
+        <origo-icon-button [contract]="collapseButtonContract()" (click)="toggleSidebar()" />
+      </origo-tooltip>
+      <div class="admin-shell__title-group">
+        <span class="admin-shell__logo" aria-hidden="true">◈</span>
+        <span class="admin-shell__title">Origo Living Admin Showcase</span>
+      </div>
+    </div>
+
+    <div class="admin-shell__controls">
+      <div class="admin-shell__control-pill" data-testid="theme-toggle">
+        <origo-switch [contract]="themeSwitchContract()" (checkedChange)="onThemeSwitch($event)" />
+      </div>
+
+      <div class="admin-shell__control-pill" data-testid="rtl-toggle">
+        <origo-switch [contract]="rtlSwitchContract()" (checkedChange)="onRtlSwitch($event)" />
+      </div>
+
+      <div class="admin-shell__notify-wrap">
+        <origo-badge [contract]="notifyBadgeContract()">
+          <origo-icon-button [contract]="notifyBtnContract" (click)="onNotificationBell()" />
+        </origo-badge>
+      </div>
+    </div>
+  </header>
+
+  <div class="admin-shell__body">
+    <nav class="admin-shell__sidebar" aria-label="Primary showcase navigation">
+      <origo-sidebar [contract]="sidebarContract()" />
+    </nav>
+
+    <main class="admin-shell__main" id="main-content" tabindex="-1">
+      <div class="admin-shell__topbar-meta">
+        <origo-breadcrumbs
+          [contract]="breadcrumbsContract()"
+          (itemClick)="onBreadcrumbClick($event)"
+        />
+      </div>
+
+      @if (bannerVisible()) {
+        <div class="admin-shell__banner">
+          <origo-banner
+            [contract]="bannerContract()"
+            (visibleChange)="onBannerVisibleChange($event)"
+            (action)="onBannerAction($event)"
+          />
+        </div>
+      }
+
+      <section class="admin-shell__content">
+        <router-outlet />
+      </section>
+    </main>
+  </div>
+
+  <origo-toast [contract]="toastHostContract()" />
+
+  <origo-fab [contract]="fabContract()" (click)="onFabClick()" />
+</div>

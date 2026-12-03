@@ -3,15 +3,43 @@
  * Architectural Standard: AD-6 (Design Tokens), NFR-I18N-001 (CSS Logical Properties), CSP Compliance
  */
 
+// Include overlay-projected component styles so CDK Light-DOM portals inherit Shadow DOM component styles
+@use '../components/primitives/toast/toast.component.scss';
+@use '../components/primitives/drawer/drawer.component.scss';
+@use '../components/primitives/dialog/dialog.component.scss';
+@use '../components/primitives/popover/popover.component.scss';
+@use '../components/primitives/tooltip/tooltip.component.scss';
+@use '../components/primitives/snackbar/snackbar.component.scss';
+
 // Global Overlay Container attached to document.body
 .cdk-overlay-container {
   position: fixed;
   z-index: var(--origo-z-overlay, 1000);
   pointer-events: none;
-  inset-block-start: 0;
-  inset-inline-start: 0;
+  inset: 0;
+  inline-size: 100vw;
+  block-size: 100vh;
+}
+
+// CDK Global Overlay Wrapper & Connected Bounding Box (self-contained CDK layout primitives)
+.cdk-global-overlay-wrapper {
+  display: flex;
+  position: fixed;
+  z-index: var(--origo-z-overlay, 1000);
+  pointer-events: none;
+  inset: 0;
   inline-size: 100%;
   block-size: 100%;
+}
+
+.cdk-overlay-connected-position-bounding-box {
+  position: fixed;
+  z-index: var(--origo-z-overlay, 1000);
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 1px;
+  min-block-size: 1px;
+  pointer-events: none;
 }
 
 // Global Backdrop
@@ -98,6 +126,9 @@
     border: none;
     box-shadow: none;
     overflow: hidden;
+    inline-size: auto;
+    max-inline-size: 100vw;
+    max-block-size: 100vh;
   }
 
   // Floating Popover modifier
@@ -128,6 +159,9 @@
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
+    inline-size: auto;
+    max-inline-size: min(90vw, 26rem);
+    max-block-size: calc(100vh - 2rem);
     overflow: visible;
     pointer-events: none !important;
 
@@ -143,6 +177,9 @@
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
+    inline-size: auto;
+    max-inline-size: min(90vw, 35rem);
+    max-block-size: calc(100vh - 2rem);
     overflow: visible;
     pointer-events: none !important;
 

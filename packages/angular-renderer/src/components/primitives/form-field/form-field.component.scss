@@ -1,20 +1,27 @@
 :host {
   display: flex;
   flex-direction: column;
+  position: relative;
+  inline-size: 100%;
   box-sizing: border-box;
-  margin-bottom: var(--origo-spacing-container-padding, 16px);
+  gap: var(--origo-space-xs, 0.25rem);
+}
+
+:host(:focus-within) {
+  z-index: 20;
 }
 
 .form-field-control {
   display: flex;
   flex-direction: column;
+  inline-size: 100%;
 }
 
 .form-field-error,
 .form-field-hint {
   font-family: var(--origo-typography-input-font-family, inherit);
-  font-size: var(--origo-typography-input-helper-font-size, 0.875rem);
-  margin-top: var(--origo-spacing-xs, 4px);
+  font-size: var(--origo-typography-input-helper-font-size, 0.75rem);
+  margin-block-start: var(--origo-space-2xs, 0.125rem);
 }
 
 .form-field-error {
@@ -22,5 +29,5 @@
 }
 
 .form-field-hint {
-  color: var(--origo-color-text-secondary, #666);
+  color: var(--origo-color-text-secondary, #64748b);
 }

@@ -16,6 +16,7 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { InteractionContract } from '@origostudio/core';
 import { OrigoAdapter } from '../../../adapters/web/adapter';
+import { isEventInsideHost } from '../../../adapters/web/dom-utils';
 import { WebExperienceAdapterService } from '../../../adapters/web/experience-adapter.service';
 import { NormalizedOption, normalizeOptions, filterOptions } from '../select/selection-utils';
 
@@ -330,8 +331,7 @@ export class AutocompleteComponent implements OrigoAdapter<AutocompleteProps> {
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent) {
     if (!isPlatformBrowser(this.platformId)) return;
-    const clickedInside = this.elementRef.nativeElement.contains(event.target as Node);
-    if (!clickedInside && this.isOpen()) {
+    if (this.isOpen() && !isEventInsideHost(this.elementRef.nativeElement, event)) {
       this.isOpen.set(false);
     }
   }

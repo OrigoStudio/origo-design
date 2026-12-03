@@ -6,10 +6,12 @@
   (click)="onClick()"
 >
   @if (computedLoading()) {
-    <span class="origo-spinner"></span>
+    <span class="origo-spinner" aria-hidden="true"></span>
   } @else {
     @if (computedIcon()) {
-      <span [class]="'origo-icon origo-icon-' + computedIcon()"></span>
+      <span [class]="'origo-icon origo-icon-' + computedIcon()" aria-hidden="true">{{
+        computedIcon()
+      }}</span>
     }
   }
   @if (computedLabel()) {

@@ -25,8 +25,11 @@
   position: relative;
   inline-size: 100%;
   box-sizing: border-box;
-  background-color: var(--origo-color-surface-primary, #ffffff);
+  background-color: var(--origo-color-surface-default, #ffffff);
+  border: 1px solid var(--origo-color-border-subtle, #e2e8f0);
   border-radius: var(--origo-radius-md, 6px);
+  padding: var(--origo-space-sm, 0.75rem);
+  gap: var(--origo-space-sm, 0.5rem);
 }
 
 .origo-carousel__content {
@@ -80,21 +83,28 @@
 .origo-carousel__item {
   flex: 0 0 calc(100% / var(--carousel-num-visible, 1));
   box-sizing: border-box;
-  padding-inline: var(--origo-spacing-xs, 4px);
-  padding-block: var(--origo-spacing-xs, 4px);
+  padding-inline: var(--origo-space-md, 1rem);
+  padding-block: var(--origo-space-md, 1rem);
+  background-color: var(--origo-color-surface-secondary, #f8fafc);
+  border-inline-end: 1px solid var(--origo-color-border-subtle, #e2e8f0);
   cursor: pointer;
+
+  &:last-child {
+    border-inline-end: none;
+  }
 }
 
 .origo-carousel__item-title {
   font-weight: 600;
-  font-size: 1rem;
+  font-size: var(--origo-font-size-md, 1rem);
   color: var(--origo-color-text-primary, #1e293b);
-  margin-block-end: var(--origo-spacing-xs, 4px);
+  margin-block-end: var(--origo-space-xs, 4px);
 }
 
 .origo-carousel__item-content {
   color: var(--origo-color-text-secondary, #475569);
-  font-size: 0.875rem;
+  font-size: var(--origo-font-size-sm, 0.875rem);
+  line-height: 1.5;
 }
 
 .origo-carousel__item-image {
@@ -116,9 +126,10 @@
   justify-content: center;
   inline-size: 2.25rem;
   block-size: 2.25rem;
-  border: 1px solid var(--origo-color-border-subtle, #e2e8f0);
-  background: var(--origo-color-surface-primary, #ffffff);
+  border: 1px solid var(--origo-color-border-default, #cbd5e1);
+  background: var(--origo-color-surface-default, #ffffff);
   color: var(--origo-color-text-primary, #1e293b);
+  box-shadow: var(--origo-shadow-sm);
   border-radius: var(--origo-radius-full, 9999px);
   cursor: pointer;
   z-index: 2;

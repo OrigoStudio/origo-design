@@ -11,9 +11,9 @@
   display: flex;
   flex-direction: column;
   inline-size: 100%;
-  border: 1px solid var(--origo-color-border-subtle, #e2e8f0);
+  border: 1px solid var(--origo-color-border-default, #cbd5e1);
   border-radius: var(--origo-radius-md, 6px);
-  background-color: var(--origo-color-surface-primary, #ffffff);
+  background-color: var(--origo-color-surface-default, #ffffff);
   overflow: hidden;
 }
 
@@ -40,13 +40,13 @@
   align-items: center;
   inline-size: 100%;
   box-sizing: border-box;
-  padding-block: var(--origo-spacing-sm, 12px);
-  padding-inline: var(--origo-spacing-md, 16px);
-  background: var(--origo-color-surface-primary, #ffffff);
+  padding-block: var(--origo-space-sm, 12px);
+  padding-inline: var(--origo-space-md, 16px);
+  background-color: var(--origo-color-surface-secondary, #f8fafc);
   border: none;
   color: var(--origo-color-text-primary, #1e293b);
   font-family: inherit;
-  font-size: 1rem;
+  font-size: var(--origo-font-size-md, 1rem);
   font-weight: 600;
   text-align: start;
   cursor: pointer;
@@ -55,7 +55,7 @@
     color 150ms ease;
 
   &:hover:not([disabled]) {
-    background-color: var(--origo-color-surface-hover, #f8fafc);
+    background-color: var(--origo-color-surface-hover, #f1f5f9);
   }
 
   &:focus-visible {
@@ -67,6 +67,11 @@
     cursor: not-allowed;
     color: var(--origo-color-text-disabled, #94a3b8);
   }
+}
+
+.origo-accordion__item--expanded > .origo-accordion__header .origo-accordion__header-btn {
+  background-color: var(--origo-color-surface-subtle, #eff6ff);
+  color: var(--origo-color-text-info, var(--origo-color-text-primary));
 }
 
 .origo-accordion__icon {
@@ -121,11 +126,12 @@
 }
 
 .origo-accordion__body-text {
-  padding-block: var(--origo-spacing-sm, 12px);
-  padding-inline: var(--origo-spacing-md, 16px);
+  background-color: var(--origo-color-surface-default, #ffffff);
+  padding-block: var(--origo-space-md, 14px);
+  padding-inline: var(--origo-space-md, 16px);
   color: var(--origo-color-text-secondary, #475569);
   line-height: 1.5;
-  border-block-start: 1px solid var(--origo-color-border-subtle, #f1f5f9);
+  border-block-start: 1px solid var(--origo-color-border-subtle, #e2e8f0);
 }
 
 @media (prefers-reduced-motion: reduce) {

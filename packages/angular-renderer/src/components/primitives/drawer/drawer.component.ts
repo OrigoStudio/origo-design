@@ -150,29 +150,29 @@ export class DrawerComponent implements OrigoAdapter<DrawerProps>, ContainerComp
 
     let alignment: 'start' | 'end' | 'top' | 'bottom' = 'start';
     let width: string | undefined = size;
-    let height: string | undefined = '100%';
+    let height: string | undefined = '100vh';
 
     switch (pos) {
       case 'right':
         alignment = 'end';
         width = size;
-        height = '100%';
+        height = '100vh';
         break;
       case 'top':
         alignment = 'top';
-        width = '100%';
+        width = '100vw';
         height = size;
         break;
       case 'bottom':
         alignment = 'bottom';
-        width = '100%';
+        width = '100vw';
         height = size;
         break;
       case 'left':
       default:
         alignment = 'start';
         width = size;
-        height = '100%';
+        height = '100vh';
         break;
     }
 

@@ -248,7 +248,11 @@ export class ToastComponent implements OrigoAdapter<ToastProps>, AfterViewInit {
   }
 
   private ensureOverlay(): void {
-    if (this.overlayRef) return;
+    if (this.overlayRef?.isOpen) return;
+    if (this.overlayRef) {
+      this.overlayRef.dispose();
+      this.overlayRef = null;
+    }
     const template = this.toastTemplate();
     if (!template) return;
 
@@ -259,6 +263,9 @@ export class ToastComponent implements OrigoAdapter<ToastProps>, AfterViewInit {
         position: pos,
       },
       hasBackdrop: false,
+      closeOnOutsideClick: false,
+      closeOnBackdropClick: false,
+      closeOnEscape: false,
       panelClass: ['origo-overlay-pane--toast', 'origo-toast-portal'],
       viewContainerRef: this.vcr,
     });

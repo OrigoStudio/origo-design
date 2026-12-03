@@ -8,6 +8,7 @@
   },
   "scripts": {
     "start": "nx serve origo-design",
+    "showcase": "nx serve admin-showcase",
     "build": "nx run-many -t build",
     "test": "nx run-many -t test",
     "lint": "nx run-many -t lint",

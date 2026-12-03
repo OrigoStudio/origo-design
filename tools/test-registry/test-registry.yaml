@@ -1212,3 +1212,39 @@ test_cases:
       - 2-5-utility-and-interaction-behaviors
     last_result: pass
     results: {}
+  - id: admin-showcase-theme-service
+    description: 'Verifies ShowcaseThemeService Light/Dark class syncing and LTR/RTL directionality with SSR guards'
+    package: 'admin-showcase'
+    spec_file: apps/admin-showcase/src/app/services/showcase-theme.service.spec.ts
+    type: unit
+    affected_stories:
+      - retro-2-living-admin-template-showcase
+    last_result: pass
+    results: {}
+  - id: admin-showcase-shell
+    description: 'Verifies Living Admin Showcase shell landmarks, sidebar navigation, theme/RTL switches, and toast trigger'
+    package: 'admin-showcase'
+    spec_file: apps/admin-showcase/src/app/app.component.spec.ts
+    type: unit
+    affected_stories:
+      - retro-2-living-admin-template-showcase
+    last_result: pass
+    results: {}
+  - id: admin-showcase-auth-flows
+    description: 'Verifies Epic 1 Login and Registration showcase flows exercising Shadow DOM form primitives'
+    package: 'admin-showcase'
+    spec_file: apps/admin-showcase/src/app/pages/auth/auth-pages.spec.ts
+    type: unit
+    affected_stories:
+      - retro-2-living-admin-template-showcase
+    last_result: pass
+    results: {}
+  - id: admin-showcase-epic2-routes
+    description: 'Verifies Epic 2 showcase routes covering Navigation, Overlays, Feedback, Status, and Interactions primitives'
+    package: 'admin-showcase'
+    spec_file: apps/admin-showcase/src/app/pages/epic2-showcase.spec.ts
+    type: unit
+    affected_stories:
+      - retro-2-living-admin-template-showcase
+    last_result: pass
+    results: {}
