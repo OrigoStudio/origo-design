@@ -1,3 +1,13 @@
+## 0.0.60 (2026-12-03)
+
+### 🚀 Features
+
+- add admin-showcase app and new angular primitives and renderers ([03c8171](https://github.com/OrigoStudio/origo-design/commit/03c8171))
+
+### ❤️ Thank You
+
+- Hardik Patel @hardikpatelse
+
 ## 0.0.59 (2026-10-16)
 
 ### 🚀 Features
