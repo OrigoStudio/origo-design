@@ -221,7 +221,7 @@ export class AppComponent {
     props: {
       icon: this.themeService.isDark() ? '☀️' : '🌙',
       label: this.themeService.isDark() ? 'Light' : 'Dark',
-      position: this.themeService.isRtl() ? 'bottom-left' : 'bottom-right',
+      position: 'bottom-right',
       severity: 'primary',
       'aria-label': 'Quick toggle Light or Dark theme',
     },
@@ -234,7 +234,7 @@ export class AppComponent {
         takeUntilDestroyed()
       )
       .subscribe(event => {
-        const cleanUrl = event.urlAfterRedirects.split('?')[0] || '/overview';
+        const cleanUrl = event.urlAfterRedirects.split(/[?#]/)[0] || '/overview';
         this.currentPath.set(cleanUrl);
         this.experienceAdapter.updateState('showcase-sidebar', 'activeOutcome', cleanUrl);
       });
@@ -245,7 +245,11 @@ export class AppComponent {
         'activeOutcome'
       ) as string | undefined;
 
-      if (selectedOutcome && selectedOutcome !== untracked(() => this.currentPath())) {
+      if (
+        selectedOutcome &&
+        selectedOutcome !== untracked(() => this.currentPath()) &&
+        SHOWCASE_ROUTES.some(route => route.path === selectedOutcome)
+      ) {
         void this.router.navigateByUrl(selectedOutcome);
       }
     });

@@ -261,6 +261,7 @@ export class DropzoneComponent implements OrigoAdapter<DropzoneProps>, ControlVa
 
   public removeFile(file: File, event?: Event) {
     event?.stopPropagation();
+    if (this.disabled) return;
     const updated = this.files().filter(f => f !== file);
     this.updateFilesState(updated);
     this.onChange(updated);
@@ -268,6 +269,7 @@ export class DropzoneComponent implements OrigoAdapter<DropzoneProps>, ControlVa
   }
 
   public clearFiles() {
+    if (this.disabled) return;
     this.updateFilesState([]);
     this.onChange([]);
     this.clear.emit();

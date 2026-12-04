@@ -49,6 +49,17 @@
   font-weight: var(--origo-font-weight-semibold);
 }
 
+.admin-shell__route-badge {
+  padding-inline: var(--origo-space-sm);
+  padding-block: var(--origo-space-xxs);
+  border-radius: var(--origo-radius-sm);
+  background-color: var(--origo-color-surface-secondary);
+  border: var(--origo-border-width-default) solid var(--origo-color-border-subtle);
+  color: var(--origo-color-text-secondary);
+  font-size: var(--origo-font-size-xs);
+  font-weight: var(--origo-font-weight-medium);
+}
+
 .admin-shell__controls {
   display: flex;
   flex-wrap: wrap;
@@ -81,7 +92,7 @@
 .admin-shell__sidebar {
   flex-shrink: 0;
   background-color: var(--origo-color-surface-default);
-  border-inline-end: 1px solid var(--origo-color-border-default);
+  border-inline-end: var(--origo-border-width-default) solid var(--origo-color-border-default);
 }
 
 .admin-shell__main {

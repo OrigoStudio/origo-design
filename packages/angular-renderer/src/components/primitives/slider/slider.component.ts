@@ -327,6 +327,11 @@ export class SliderComponent implements OrigoAdapter<SliderProps> {
       this.cleanupDragListeners();
 
       this.moveListener = (e: PointerEvent) => {
+        if (this.computedDisabled() || this.computedReadonly()) {
+          this.cleanupDragListeners();
+          this.isDragging.set(false);
+          return;
+        }
         const prevVal = this.getCurrentValuePayload();
         const newVal = this.getValueFromPointer(e, this.cachedIsRtl);
         if (type === 'single') {
@@ -352,7 +357,9 @@ export class SliderComponent implements OrigoAdapter<SliderProps> {
         this.isDragging.set(false);
 
         const endVal = this.getCurrentValuePayload();
-        this.emitValueChange(endVal);
+        if (!this.areValuesEqual(startVal, endVal)) {
+          this.emitValueChange(endVal);
+        }
         this.slideEnd.emit(endVal);
         if (contractId) {
           this.experienceAdapter.dispatchCapability(contractId, 'slideEnd', { value: endVal });

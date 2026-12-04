@@ -428,6 +428,7 @@ export class LoginPageComponent {
     type: 'Button',
     props: {
       label: 'Create Account',
+      type: 'button',
       variant: 'outlined',
       severity: 'secondary',
     },
@@ -512,6 +513,9 @@ export class LoginPageComponent {
     this.submitting.set(true);
     this.feedbackAlert.set(null);
 
+    const submittedEmail = this.email();
+    const submittedWorkspace = this.workspace();
+
     this.submitTimer = setTimeout(() => {
       this.submitting.set(false);
       this.feedbackAlert.set({
@@ -520,11 +524,11 @@ export class LoginPageComponent {
         props: {
           severity: 'success',
           title: 'Authenticated',
-          message: `Signed in as ${this.email()} on tenant ${this.workspace()}.`,
+          message: `Signed in as ${submittedEmail} on tenant ${submittedWorkspace}.`,
           closable: true,
         },
       });
-      this.toastService.success('Sign-In Complete', `Welcome back, ${this.email()}`);
+      this.toastService.success('Sign-In Complete', `Welcome back, ${submittedEmail}`);
     }, 600);
   }
 

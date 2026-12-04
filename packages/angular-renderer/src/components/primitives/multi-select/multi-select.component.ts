@@ -307,8 +307,8 @@ export class MultiSelectComponent implements OrigoAdapter<MultiSelectProps> {
       }
       case 'Enter':
       case ' ': {
-        const target = event.target as HTMLElement;
-        if (event.key === ' ' && target && target.tagName === 'INPUT') {
+        const target = event.target as HTMLElement | null;
+        if (target?.closest('button') || (event.key === ' ' && target?.tagName === 'INPUT')) {
           return;
         }
         event.preventDefault();

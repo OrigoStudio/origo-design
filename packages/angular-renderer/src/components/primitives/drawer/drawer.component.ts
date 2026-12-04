@@ -160,12 +160,12 @@ export class DrawerComponent implements OrigoAdapter<DrawerProps>, ContainerComp
         break;
       case 'top':
         alignment = 'top';
-        width = '100vw';
+        width = '100%';
         height = size;
         break;
       case 'bottom':
         alignment = 'bottom';
-        width = '100vw';
+        width = '100%';
         height = size;
         break;
       case 'left':

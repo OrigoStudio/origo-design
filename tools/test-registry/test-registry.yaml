@@ -985,7 +985,8 @@ test_cases:
     type: unit
     affected_stories:
       - 1-6-file-input-and-rich-text-editor
-    last_result: unknown
+      - retro-2-living-admin-template-showcase
+    last_result: pass
     results: {}
   - id: renderer-primitive-dropzone
     description: 'Verifies Dropzone layout primitive rendering and logic'
@@ -994,7 +995,8 @@ test_cases:
     type: unit
     affected_stories:
       - 1-6-file-input-and-rich-text-editor
-    last_result: unknown
+      - retro-2-living-admin-template-showcase
+    last_result: pass
     results: {}
   - id: renderer-primitive-rich-text-editor
     description: 'Verifies RichTextEditor layout primitive rendering and logic'
@@ -1003,7 +1005,8 @@ test_cases:
     type: unit
     affected_stories:
       - 1-6-file-input-and-rich-text-editor
-    last_result: unknown
+      - retro-2-living-admin-template-showcase
+    last_result: pass
     results: {}
   - id: renderer-overlay-service
     description: 'Verifies OrigoOverlayService portal projection, focus trap, outside-click, and SSR safe guards'
@@ -1102,6 +1105,7 @@ test_cases:
     type: unit
     affected_stories:
       - 2-3-messaging-and-notification-components
+      - retro-2-living-admin-template-showcase
     last_result: pass
     results: {}
   - id: renderer-service-toast
@@ -1210,6 +1214,7 @@ test_cases:
     type: unit
     affected_stories:
       - 2-5-utility-and-interaction-behaviors
+      - retro-2-living-admin-template-showcase
     last_result: pass
     results: {}
   - id: admin-showcase-theme-service

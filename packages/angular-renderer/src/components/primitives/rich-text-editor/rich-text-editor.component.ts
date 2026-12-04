@@ -119,9 +119,13 @@ export class RichTextEditorComponent
     this.pendingHtml = safeHtml;
 
     const el = this.contentRef()?.nativeElement;
-    if (el && el.innerHTML !== safeHtml) {
-      el.innerHTML = safeHtml;
+    if (el) {
+      if (el.innerHTML !== safeHtml) {
+        el.innerHTML = safeHtml;
+      }
       this.pendingHtml = null;
+      this.savedRange = null;
+      this.activeFormats.set({});
     }
   }
 
@@ -284,7 +288,15 @@ export class RichTextEditorComponent
   }
 
   execCommand(command: string) {
-    if (this.disabled) return;
+    if (this.disabled || typeof document === 'undefined') return;
+    const tagMap: Record<string, { primary: string; aliases: string[] }> = {
+      bold: { primary: 'b', aliases: ['b', 'strong'] },
+      italic: { primary: 'i', aliases: ['i', 'em'] },
+      underline: { primary: 'u', aliases: ['u'] },
+    };
+    const spec = tagMap[command];
+    if (!spec) return;
+
     const el = this.contentRef()?.nativeElement;
     if (!el) return;
 
@@ -303,14 +315,6 @@ export class RichTextEditorComponent
       return;
     }
 
-    const tagMap: Record<string, { primary: string; aliases: string[] }> = {
-      bold: { primary: 'b', aliases: ['b', 'strong'] },
-      italic: { primary: 'i', aliases: ['i', 'em'] },
-      underline: { primary: 'u', aliases: ['u'] },
-    };
-    const spec = tagMap[command];
-    if (!spec) return;
-
     const existingWrapper = this.findClosestFormatAncestor(
       range.commonAncestorContainer,
       el,
@@ -318,19 +322,44 @@ export class RichTextEditorComponent
     );
 
     if (existingWrapper && !range.collapsed) {
-      // Unwrap formatting tag when full/partial formatted content is toggled off
+      // Unwrap only the selected range while preserving sibling formatting
       const parent = existingWrapper.parentNode;
       if (parent) {
-        const firstChild = existingWrapper.firstChild;
-        const lastChild = existingWrapper.lastChild;
-        while (existingWrapper.firstChild) {
-          parent.insertBefore(existingWrapper.firstChild, existingWrapper);
+        const beforeRange = document.createRange();
+        beforeRange.setStart(existingWrapper, 0);
+        beforeRange.setEnd(range.startContainer, range.startOffset);
+
+        const afterRange = document.createRange();
+        afterRange.setStart(range.endContainer, range.endOffset);
+        afterRange.setEnd(existingWrapper, existingWrapper.childNodes.length);
+
+        const beforeFrag = beforeRange.extractContents();
+        const selectedFrag = range.extractContents();
+        const afterFrag = afterRange.extractContents();
+
+        const tagName = existingWrapper.tagName.toLowerCase();
+        const frag = document.createDocumentFragment();
+        if (beforeFrag.textContent || beforeFrag.firstElementChild) {
+          const beforeEl = document.createElement(tagName);
+          beforeEl.appendChild(beforeFrag);
+          frag.appendChild(beforeEl);
         }
-        parent.removeChild(existingWrapper);
-        if (firstChild && lastChild) {
+
+        const firstSelected = selectedFrag.firstChild;
+        const lastSelected = selectedFrag.lastChild;
+        frag.appendChild(selectedFrag);
+
+        if (afterFrag.textContent || afterFrag.firstElementChild) {
+          const afterEl = document.createElement(tagName);
+          afterEl.appendChild(afterFrag);
+          frag.appendChild(afterEl);
+        }
+
+        parent.replaceChild(frag, existingWrapper);
+        if (firstSelected && lastSelected) {
           const newRange = document.createRange();
-          newRange.setStartBefore(firstChild);
-          newRange.setEndAfter(lastChild);
+          newRange.setStartBefore(firstSelected);
+          newRange.setEndAfter(lastSelected);
           this.applySelectionRange(el, newRange);
         }
       }

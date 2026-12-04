@@ -41,7 +41,7 @@
 # - Retrospective appends its action items to action_items; sprint-status surfaces open ones
 
 generated: 2026-10-07T19:00:21+05:30
-last_updated: 2026-12-03T20:15:00+05:30
+last_updated: 2026-12-04T20:20:00+05:30
 project: origo-design
 project_key: NOKEY
 tracking_system: file-system
@@ -64,7 +64,7 @@ development_status:
   2-4-status-and-loading-indicators: done
   2-5-utility-and-interaction-behaviors: done
   epic-2-retrospective: done
-  retro-2-living-admin-template-showcase: review
+  retro-2-living-admin-template-showcase: done
   epic-3: backlog
   3-1-media-and-asset-viewers: backlog
   3-2-standard-charts-and-dashboards: backlog
@@ -114,7 +114,7 @@ action_items:
   - epic: 2
     action: 'Bootstrap Living Admin Template Showcase covering Epic 1 (Login/Registration forms) & Epic 2 primitives with Light/Dark/RTL switching'
     owner: 'Charlie, Elena'
-    status: in-progress
+    status: done
   - epic: 2
     action: 'Wire blockScroll support in OrigoOverlayService and DialogComponent (resolving Story 2.2 deferred debt)'
     owner: 'Charlie'

@@ -193,12 +193,14 @@ export class FileInputComponent implements OrigoAdapter<FileInputProps>, Control
   }
 
   public removeFile(file: File) {
+    if (this.disabled) return;
     this.files = this.files.filter(f => f !== file);
     this.onChange(this.files);
     this.fileRemove.emit(file);
   }
 
   public clearFiles() {
+    if (this.disabled) return;
     this.files = [];
     this.onChange(this.files);
     this.clear.emit();

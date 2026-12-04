@@ -382,3 +382,9 @@
 ## Deferred from: code review of 2-2-modal-and-overlay-components.md (2026-10-13)
 
 - blockScroll property accepted in props but not wired to overlay or document scroll blocking [packages/angular-renderer/src/components/primitives/dialog/dialog.component.ts:49] — deferred, pre-existing
+
+## Deferred from: code review of retro-2-living-admin-template-showcase (2026-12-04)
+
+- `IconButtonComponent` & `FloatingActionButtonComponent` lack `(action)` output so hosts bind native `(click)` [packages/angular-renderer/src/components/primitives/icon-button/icon-button.component.ts:41] — deferred, pre-existing
+- `DropzoneComponent` wrapper `<div (click)>` keyboard accessibility gap and hardcoded English copy [packages/angular-renderer/src/components/primitives/dropzone/dropzone.component.html:2] — deferred, pre-existing
+- `_tokens.scss` token alias duplication and shallow showcase test assertions [apps/admin-showcase/src/styles/_tokens.scss:1] — deferred, pre-existing

@@ -394,7 +394,7 @@ export class NavigationPageComponent {
   closeTab(key: string): void {
     this.tabsList.update(list => list.filter(t => t.key !== key));
     if (this.activeTab() === key) {
-      this.activeTab.set(this.tabsList()[0]?.key ?? '');
+      this.activeTab.set(this.tabsList().find(t => !t.disabled)?.key ?? '');
     }
   }
 
@@ -409,7 +409,18 @@ export class NavigationPageComponent {
   }
 
   onStepChange(event: { activeStep: string; previousStep?: string }): void {
-    if (event.previousStep && !this.completedSteps().includes(event.previousStep)) {
+    const activeIdx = this.stepperOrder.indexOf(
+      event.activeStep as (typeof this.stepperOrder)[number]
+    );
+    const prevIdx = event.previousStep
+      ? this.stepperOrder.indexOf(event.previousStep as (typeof this.stepperOrder)[number])
+      : -1;
+    if (
+      event.previousStep &&
+      activeIdx > prevIdx &&
+      prevIdx >= 0 &&
+      !this.completedSteps().includes(event.previousStep)
+    ) {
       this.completedSteps.update(steps => [...steps, event.previousStep as string]);
     }
     this.activeStep.set(event.activeStep);

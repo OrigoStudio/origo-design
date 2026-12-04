@@ -9,7 +9,7 @@ export interface FilePreviewItem {
 const IMAGE_EXT_REGEX = /\.(png|jpe?g|gif|webp|svg|bmp|avif)$/i;
 
 export function isImageFile(file: File): boolean {
-  return file.type.startsWith('image/') || IMAGE_EXT_REGEX.test(file.name);
+  return (file.type ?? '').startsWith('image/') || IMAGE_EXT_REGEX.test(file.name ?? '');
 }
 
 export function formatFileSize(bytes: number): string {

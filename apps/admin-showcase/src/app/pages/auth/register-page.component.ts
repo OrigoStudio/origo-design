@@ -761,7 +761,7 @@ export class RegistrationPageComponent {
   readonly resetBtnContract: InteractionContract<ButtonProps> = {
     id: 'reg-reset-btn',
     type: 'Button',
-    props: { label: 'Reset Form', variant: 'outlined', severity: 'secondary' },
+    props: { label: 'Reset Form', type: 'button', variant: 'outlined', severity: 'secondary' },
   };
 
   readonly stateSnapshot = computed(() =>
@@ -866,6 +866,18 @@ export class RegistrationPageComponent {
     this.fullName.set('');
     this.email.set('');
     this.teamSize.set(1);
+    this.region.set('us-east');
+    this.planTier.set('starter');
+    this.selectedRoles.set([]);
+    this.country.set('');
+    this.industry.set('');
+    this.selectedTopics.set([]);
+    this.startDate.set('');
+    this.onboardingTime.set('');
+    this.trialWindow.set(null);
+    this.orgNotes.set('');
+    this.avatarFiles.set([]);
+    this.complianceDocs.set([]);
     this.acceptedTerms.set(false);
     this.statusAlert.set(null);
     this.bioControl.setValue('');

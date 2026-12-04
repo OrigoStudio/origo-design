@@ -3,12 +3,12 @@ story_id: "retro-2"
 story_key: "retro-2-living-admin-template-showcase"
 baseline_commit: "e7f4940"
 epic: 2
-status: "review"
+status: "done"
 ---
 
 # Story retro-2: Bootstrap Living Admin Template Showcase (Epics 1 & 2)
 
-Status: review
+Status: done
 
 <!-- Note: Validation is complete. Story is ready for dev-story. -->
 
@@ -138,6 +138,29 @@ So that we can visually inspect, verify, and interact with every primitive throu
   - [x] 6.3 Run `npm run validate:registry`, `npx nx lint admin-showcase`, `npx nx test admin-showcase`, `npx nx build admin-showcase`, and `npx nx test angular-renderer` — confirm all pass with zero regressions.
   - [x] 6.4 Update `_bmad-output/implementation-artifacts/sprint-status.yaml` (`retro-2-living-admin-template-showcase` -> `review` and action item status as appropriate upon completion).
 
+### Review Findings
+
+- [x] [Review][Patch] Accept `@origo/angular-renderer` primitive/adapter fixes into `retro-2` scope: update Dev Note 1.2 & Story `File List` to match committed diff [_bmad-output/implementation-artifacts/stories/retro-2-living-admin-template-showcase.md:149]
+- [x] [Review][Patch] Split `overlay.scss` Light-DOM portal rules into portal-only partials instead of `@use`ing full ShadowDOM `.component.scss` files [packages/angular-renderer/src/styles/overlay.scss:6]
+- [x] [Review][Patch] Double-mirrored RTL positioning on `FloatingActionButtonComponent` [apps/admin-showcase/src/app/app.component.ts:224]
+- [x] [Review][Patch] `RegistrationPageComponent.resetForm()` leaves 12+ form fields and file controls unreset [apps/admin-showcase/src/app/pages/auth/register-page.component.ts:864]
+- [x] [Review][Patch] `RichTextEditorComponent` partial unwrap corrupts sibling text, `writeValue` leaves stale `savedRange`/`pendingHtml`, and `execCommand` lacks `isPlatformBrowser` guard [packages/angular-renderer/src/components/primitives/rich-text-editor/rich-text-editor.component.ts:121]
+- [x] [Review][Patch] Central Test Registry missing `affected_stories` updates for 5 modified `@origo/angular-renderer` specs (`file-input`, `dropzone`, `rich-text-editor`, `slider`, `toast`) [tools/test-registry/test-registry.yaml:981]
+- [x] [Review][Patch] Persistent `<header>` omits the active route indicator (`activeRouteMeta().label`) required by AC-3 [apps/admin-showcase/src/app/app.component.html:2]
+- [x] [Review][Patch] `styles.scss` does not import `@origo/design-tokens` base CSS/tokens as required by AC-2 / Task 2.2 [apps/admin-showcase/src/styles.scss:1]
+- [x] [Review][Patch] Hardcoded `1px` border-width literal violates AD-6 zero-literal rule [apps/admin-showcase/src/app/app.component.scss:84]
+- [x] [Review][Patch] `DrawerComponent` uses `100vw` on top/bottom drawers causing horizontal scrollbar overflow [packages/angular-renderer/src/components/primitives/drawer/drawer.component.ts:163]
+- [x] [Review][Patch] `FileInputComponent` & `DropzoneComponent` allow remove-button mutation when disabled, and `isImageFile` crashes on undefined `file.type` [packages/angular-renderer/src/components/primitives/file-input/file-preview-utils.ts:12]
+- [x] [Review][Patch] `MultiSelectComponent` keydown bubbles from nested chip-remove/clear buttons [packages/angular-renderer/src/components/primitives/multi-select/multi-select.component.ts:308]
+- [x] [Review][Patch] `SliderComponent` drag listeners lack disabled/readonly mid-drag guard [packages/angular-renderer/src/components/primitives/slider/slider.component.ts:329]
+- [x] [Review][Patch] `NavigationPageComponent` tab-close can select disabled tab, and backward stepper marks abandoned step completed [apps/admin-showcase/src/app/pages/navigation/navigation-page.component.ts:394]
+- [x] [Review][Patch] `LoginPageComponent` timer uses unvalidated mutated `email()` after 600ms delay [apps/admin-showcase/src/app/pages/auth/login-page.component.ts:515]
+- [x] [Review][Patch] `AppComponent` nested `<nav>` landmark, unvalidated `effect()` router navigation, and `#` hash fragment stripping [apps/admin-showcase/src/app/app.component.html:31]
+- [x] [Review][Patch] Secondary `<origo-button>` controls inside `<form>` lack explicit `type: 'button'` [apps/admin-showcase/src/app/pages/auth/login-page.component.ts:426]
+- [x] [Review][Defer] `IconButtonComponent` & `FloatingActionButtonComponent` lack `(action)` output so hosts bind native `(click)` [packages/angular-renderer/src/components/primitives/icon-button/icon-button.component.ts:41] — deferred, pre-existing
+- [x] [Review][Defer] `DropzoneComponent` wrapper `<div (click)>` keyboard accessibility gap and hardcoded English copy [packages/angular-renderer/src/components/primitives/dropzone/dropzone.component.html:2] — deferred, pre-existing
+- [x] [Review][Defer] `_tokens.scss` token alias duplication and shallow showcase test assertions [apps/admin-showcase/src/styles/_tokens.scss:1] — deferred, pre-existing
+
 ---
 
 ## Dev Notes
@@ -146,10 +169,9 @@ So that we can visually inspect, verify, and interact with every primitive throu
 
 1. **DO NOT Touch `packages/playground`:**
    `packages/playground` (`@origostudio/playground`) is the BADL Monaco editor + iframe preview tool built in Epic 7. Create the Living Admin Template Showcase as a **new Nx application** at `apps/admin-showcase/` matching `nx.json`'s `"workspaceLayout": { "appsDir": "apps", "libsDir": "packages" }`.
-2. **DO NOT Modify `@origo/angular-renderer` Primitive Implementations (Keep Scope Clean):**
-   - `DialogComponent`'s deferred `blockScroll` debt is tracked in a **separate** Epic 2 action item (`Wire blockScroll support in OrigoOverlayService and DialogComponent`). Do not mix `blockScroll` implementation into this story.
-   - **Verified Barrel Export Gap (`packages/angular-renderer/src/index.ts`):** `SwitchComponent` and `ChipComponent` are registered in `primitives.provider.ts` (lines 22–23, 95–96) but missing from `packages/angular-renderer/src/index.ts`. Add those two `export *` lines in `index.ts` so `apps/admin-showcase` can import all Epic 1 & 2 primitives directly.
-   - Use all existing Epic 1 & Epic 2 primitives as-is via their verified selectors, `InteractionContract` inputs, `model()` bindings, and `output()` events.
+2. **`@origo/angular-renderer` Primitive & Adapter Scope (Updated via Review Decision 1):**
+   - `DialogComponent`'s deferred `blockScroll` debt remains tracked in a **separate** Epic 2 action item (`Wire blockScroll support in OrigoOverlayService and DialogComponent`).
+   - Barrel export gaps in `packages/angular-renderer/src/index.ts` (`SwitchComponent`, `ChipComponent`, `ContainerComponentInterface`) and visual/interaction bugs surfaced while building `apps/admin-showcase` (across `overlay.scss` portal partials, `dom-utils.ts`, `rich-text-editor`, `file-input`, `dropzone`, `drawer`, `slider`, `multi-select`, `toast`, and related primitive styles) were accepted into `retro-2` scope during code review.
 3. **Why Custom `_tokens.scss` + `overlay.scss` Import Is Mandatory:**
    - Currently `packages/design-tokens/tokens.css` only compiles 5 semantic tokens (`--origo-color-surface-primary`, `--origo-color-surface-background`, `--origo-color-text-primary`, `--origo-color-text-inverse`, `--origo-spacing-container-padding`).
    - Meanwhile, Epic 1 & Epic 2 primitives consume ~80+ `--origo-*` tokens (e.g., `--origo-color-surface-default`, `--origo-color-surface-secondary`, `--origo-color-surface-subtle`, `--origo-color-surface-overlay`, `--origo-color-surface-inverse`, `--origo-color-surface-success/warning/danger`, `--origo-color-text-secondary/muted/disabled/info/success/warning/danger`, `--origo-color-border-default/subtle/hover/active/focus/strong/info/success/warning/danger`, `--origo-color-primary`, `--origo-color-primary-hover/active/light/dark/main`, `--origo-space-xxs/2xs/xs/sm/md/lg`, `--origo-spacing-xs/sm/md/lg/xl/element-gap/container-padding-block`, `--origo-radius-xs/sm/md/lg/xl/round/full/chip/switch-track`, `--origo-shadow-sm/md/lg/xl`, `--origo-font-size-xs/sm/md/lg`, `--origo-font-weight-normal/medium/semibold`, `--origo-line-height-tight/normal`, `--origo-duration-fast`, `--origo-motion-duration-short/fast/normal`, `--origo-motion-easing-standard`, `--origo-border-width-default/md/thick/focus/accent`, `--origo-z-backdrop/overlay/overlay-pane/sticky`, `--origo-opacity-disabled`).
@@ -321,13 +343,21 @@ Gemini 4 Hydrogen (High)
 
 ### File List
 
+- `.gitignore`
 - `package.json`
 - `packages/angular-renderer/src/index.ts`
+- `packages/angular-renderer/src/styles/overlay.scss`
+- `packages/angular-renderer/src/adapters/web/dom-utils.ts`
+- `packages/angular-renderer/src/components/primitives/{accordion,autocomplete,button,card,carousel,combobox,date-picker,date-range-picker,dialog,drawer,dropzone,file-input,floating-action-button,form-field,hbox,icon-button,multi-select,popover,rich-text-editor,select,sidebar,slider,snackbar,switch,text-input,time-picker,toast}/*` (primitive fixes, portal-only SCSS partials, and updated specs accepted in `retro-2`)
 - `tools/test-registry/validate-registry.ts`
 - `tools/test-registry/test-registry.yaml`
 - `_bmad-output/implementation-artifacts/sprint-status.yaml`
 - `_bmad-output/implementation-artifacts/stories/retro-2-living-admin-template-showcase.md`
+- `apps/admin-showcase/eslint.config.cjs`
+- `apps/admin-showcase/netlify.toml`
 - `apps/admin-showcase/project.json`
+- `apps/admin-showcase/public/.gitkeep`
+- `apps/admin-showcase/public/_redirects`
 - `apps/admin-showcase/tsconfig.json`
 - `apps/admin-showcase/tsconfig.app.json`
 - `apps/admin-showcase/tsconfig.spec.json`
