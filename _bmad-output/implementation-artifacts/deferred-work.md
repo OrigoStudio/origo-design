@@ -388,3 +388,8 @@
 - `IconButtonComponent` & `FloatingActionButtonComponent` lack `(action)` output so hosts bind native `(click)` [packages/angular-renderer/src/components/primitives/icon-button/icon-button.component.ts:41] — deferred, pre-existing
 - `DropzoneComponent` wrapper `<div (click)>` keyboard accessibility gap and hardcoded English copy [packages/angular-renderer/src/components/primitives/dropzone/dropzone.component.html:2] — deferred, pre-existing
 - `_tokens.scss` token alias duplication and shallow showcase test assertions [apps/admin-showcase/src/styles/_tokens.scss:1] — deferred, pre-existing
+
+## Deferred from: code review of retro-2-block-scroll-support.md (2026-12-04)
+
+- `DialogComponent` and `DrawerComponent` `closeDialog()`/`closeDrawer()` call `close()` without `dispose()` across open/close cycles [`packages/angular-renderer/src/components/primitives/dialog/dialog.component.ts:252`, `packages/angular-renderer/src/components/primitives/drawer/drawer.component.ts:221`] — pre-existing overlay lifecycle behavior from Story 2.2.
+- Dynamic contract prop updates (including `blockScroll`) while `Dialog`/`Drawer` is already open are not applied to the existing `CdkOverlayRef` [`packages/angular-renderer/src/components/primitives/dialog/dialog.component.ts:226`, `packages/angular-renderer/src/components/primitives/drawer/drawer.component.ts:194`] — pre-existing pattern across overlay props (`modal`, `position`, `closeOnEscape`).

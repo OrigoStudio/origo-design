@@ -192,6 +192,7 @@ export class BlockUIComponent implements OrigoAdapter<BlockUIProps>, ContainerCo
         },
         hasBackdrop: false,
         trapFocus: true,
+        blockScroll: true,
         panelClass: ['origo-overlay-pane', 'origo-overlay-pane--block-ui'],
         viewContainerRef: this.vcr,
       },

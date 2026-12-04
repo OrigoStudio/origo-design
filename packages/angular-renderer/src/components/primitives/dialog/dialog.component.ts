@@ -150,6 +150,7 @@ export class DialogComponent implements OrigoAdapter<DialogProps>, ContainerComp
   computedDraggable = computed(() => !!this.coercedProps().draggable);
   computedResizable = computed(() => !!this.coercedProps().resizable);
   computedMaximizable = computed(() => !!this.coercedProps().maximizable);
+  computedBlockScroll = computed(() => this.coercedProps().blockScroll !== false);
 
   computedWidth = computed(() => this.coercedProps().width ?? '560px');
   computedHeight = computed(() => this.coercedProps().height ?? 'auto');
@@ -222,6 +223,7 @@ export class DialogComponent implements OrigoAdapter<DialogProps>, ContainerComp
       closeOnOutsideClick: this.computedDismissableMask(),
       closeOnEscape: this.computedCloseOnEscape(),
       trapFocus: this.computedModal(),
+      blockScroll: this.computedBlockScroll(),
       viewContainerRef: this.vcr,
     };
 

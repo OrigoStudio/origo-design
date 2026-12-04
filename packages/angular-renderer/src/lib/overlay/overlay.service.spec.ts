@@ -60,6 +60,10 @@ describe('OrigoOverlayService', () => {
   afterEach(() => {
     const containers = document.querySelectorAll('.cdk-overlay-container');
     containers.forEach(c => c.remove());
+    document.documentElement.classList.remove('cdk-global-scrollblock');
+    document.documentElement.style.top = '';
+    document.documentElement.style.left = '';
+    delete (document.documentElement as unknown as Record<string, unknown>)['scrollHeight'];
   });
 
   it('should be created and indicate browser platform in test environment', () => {
@@ -269,5 +273,73 @@ describe('OrigoOverlayService', () => {
     expect(deepActive).toBe(innerBtn);
 
     hostEl.remove();
+  });
+
+  it('should apply .cdk-global-scrollblock when blockScroll is true and remove it on close/dispose', () => {
+    Object.defineProperty(document.documentElement, 'scrollHeight', {
+      value: 2000,
+      configurable: true,
+    });
+
+    const overlayRef = service.create({
+      position: { type: 'global', position: 'center' },
+      blockScroll: true,
+      viewContainerRef: hostComponent.vcr,
+    });
+
+    overlayRef.open(hostComponent.panelTemplate);
+    expect(document.documentElement.classList.contains('cdk-global-scrollblock')).toBe(true);
+
+    overlayRef.close();
+    expect(document.documentElement.classList.contains('cdk-global-scrollblock')).toBe(false);
+
+    // Re-open and verify dispose() also cleans up scrollblock
+    overlayRef.open(hostComponent.panelTemplate);
+    expect(document.documentElement.classList.contains('cdk-global-scrollblock')).toBe(true);
+
+    overlayRef.dispose();
+    expect(document.documentElement.classList.contains('cdk-global-scrollblock')).toBe(false);
+  });
+
+  it('should not apply .cdk-global-scrollblock when blockScroll is false or omitted', () => {
+    Object.defineProperty(document.documentElement, 'scrollHeight', {
+      value: 2000,
+      configurable: true,
+    });
+
+    const refFalse = service.create({
+      position: { type: 'global', position: 'center' },
+      blockScroll: false,
+      viewContainerRef: hostComponent.vcr,
+    });
+    refFalse.open(hostComponent.panelTemplate);
+    expect(document.documentElement.classList.contains('cdk-global-scrollblock')).toBe(false);
+    refFalse.dispose();
+
+    const refOmitted = service.create({
+      position: { type: 'connected', target: hostComponent.triggerBtn },
+      viewContainerRef: hostComponent.vcr,
+    });
+    refOmitted.open(hostComponent.panelTemplate);
+    expect(document.documentElement.classList.contains('cdk-global-scrollblock')).toBe(false);
+    refOmitted.dispose();
+  });
+
+  it('should safely ignore blockScroll: true on SSR server platform', () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [OrigoOverlayService, { provide: PLATFORM_ID, useValue: 'server' }],
+    });
+
+    const ssrService = TestBed.inject(OrigoOverlayService);
+    const noopRef = ssrService.create({
+      position: { type: 'global', position: 'center' },
+      blockScroll: true,
+    });
+
+    expect(noopRef.isOpen).toBe(false);
+    noopRef.open();
+    expect(document.documentElement.classList.contains('cdk-global-scrollblock')).toBe(false);
+    noopRef.dispose();
   });
 });

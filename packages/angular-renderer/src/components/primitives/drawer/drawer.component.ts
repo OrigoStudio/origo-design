@@ -113,6 +113,7 @@ export class DrawerComponent implements OrigoAdapter<DrawerProps>, ContainerComp
   computedHeader = computed(() => this.coercedProps().header);
   computedFooter = computed(() => this.coercedProps().footer);
   computedClosable = computed(() => this.coercedProps().closable !== false);
+  computedBlockScroll = computed(() => this.coercedProps().blockScroll !== false);
 
   computedAriaLabel = computed(() => {
     const label = this.contract()?.props?.['aria-label'];
@@ -190,6 +191,7 @@ export class DrawerComponent implements OrigoAdapter<DrawerProps>, ContainerComp
       closeOnOutsideClick: this.computedDismissible(),
       closeOnEscape: this.computedCloseOnEscape(),
       trapFocus: this.computedModal(),
+      blockScroll: this.computedBlockScroll(),
       viewContainerRef: this.vcr,
     };
 

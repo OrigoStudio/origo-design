@@ -38,8 +38,11 @@ export class OrigoOverlayService {
     const direction = this.resolveDirection(config);
     const positionStrategy = this.buildPositionStrategy(config.position, direction);
     const panelClasses = this.resolvePanelClasses(config);
-    const scrollStrategy =
-      config.position.type === 'connected' ? this.overlay.scrollStrategies.reposition() : undefined;
+    const scrollStrategy = config.blockScroll
+      ? this.overlay.scrollStrategies.block()
+      : config.position.type === 'connected'
+        ? this.overlay.scrollStrategies.reposition()
+        : undefined;
 
     const cdkConfig = new CdkOverlayConfig({
       positionStrategy,

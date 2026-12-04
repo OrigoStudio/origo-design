@@ -62,6 +62,10 @@ import {
                 <div class="btn-row">
                   <origo-button [contract]="openDialogBtn" (action)="dialogVisible.set(true)" />
                   <origo-button [contract]="openModalBtn" (action)="modalVisible.set(true)" />
+                  <origo-button
+                    [contract]="toggleBlockScrollBtn()"
+                    (action)="dialogBlockScroll.set(!dialogBlockScroll())"
+                  />
                 </div>
               </div>
             </origo-card>
@@ -221,6 +225,7 @@ export class OverlaysPageComponent {
   private readonly toastService = inject(OrigoToastService);
 
   readonly dialogVisible = signal(false);
+  readonly dialogBlockScroll = signal(true);
   readonly modalVisible = signal(false);
   readonly drawerVisible = signal(false);
   readonly drawerPosition = signal<'left' | 'right' | 'top' | 'bottom'>('right');
@@ -292,6 +297,15 @@ export class OverlaysPageComponent {
     props: { label: 'Open Modal', variant: 'outlined' },
   };
 
+  readonly toggleBlockScrollBtn = computed<InteractionContract<ButtonProps>>(() => ({
+    id: 'toggle-block-scroll-btn',
+    type: 'Button',
+    props: {
+      label: `Block Scroll: ${this.dialogBlockScroll() ? 'ON' : 'OFF'}`,
+      variant: 'outlined',
+    },
+  }));
+
   readonly closeDialogBtn: InteractionContract<ButtonProps> = {
     id: 'close-dialog-btn',
     type: 'Button',
@@ -358,6 +372,7 @@ export class OverlaysPageComponent {
       maximizable: true,
       closable: true,
       dismissableMask: true,
+      blockScroll: this.dialogBlockScroll(),
     },
   }));
 
@@ -370,6 +385,7 @@ export class OverlaysPageComponent {
       modal: true,
       closable: true,
       dismissableMask: true,
+      blockScroll: this.dialogBlockScroll(),
     },
   }));
 

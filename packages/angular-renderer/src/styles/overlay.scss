@@ -11,6 +11,13 @@
 @use '../components/primitives/tooltip/tooltip.component.scss';
 @use '../components/primitives/snackbar/snackbar.component.scss';
 
+// CDK Global Scroll Block Strategy (self-contained, CSS Logical Properties)
+.cdk-global-scrollblock {
+  position: fixed;
+  inline-size: 100%;
+  overflow-y: scroll;
+}
+
 // Global Overlay Container attached to document.body
 .cdk-overlay-container {
   position: fixed;

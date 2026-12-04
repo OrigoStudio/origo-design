@@ -1015,6 +1015,7 @@ test_cases:
     type: unit
     affected_stories:
       - retro-1-overlay-portal-architecture
+      - retro-2-block-scroll-support
     last_result: pass
     results: {}
   - id: spike-overlay-shadowdom
@@ -1051,6 +1052,7 @@ test_cases:
     type: unit
     affected_stories:
       - 2-2-modal-and-overlay-components
+      - retro-2-block-scroll-support
     last_result: pass
     results: {}
   - id: renderer-primitive-modal
@@ -1069,6 +1071,7 @@ test_cases:
     type: unit
     affected_stories:
       - 2-2-modal-and-overlay-components
+      - retro-2-block-scroll-support
     last_result: pass
     results: {}
   - id: renderer-primitive-popover
@@ -1187,6 +1190,7 @@ test_cases:
     type: unit
     affected_stories:
       - 2-4-status-and-loading-indicators
+      - retro-2-block-scroll-support
     last_result: pass
     results: {}
   - id: renderer-primitive-accordion
@@ -1251,5 +1255,6 @@ test_cases:
     type: unit
     affected_stories:
       - retro-2-living-admin-template-showcase
+      - retro-2-block-scroll-support
     last_result: pass
     results: {}

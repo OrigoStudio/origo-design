@@ -41,7 +41,7 @@
 # - Retrospective appends its action items to action_items; sprint-status surfaces open ones
 
 generated: 2026-10-07T19:00:21+05:30
-last_updated: 2026-12-04T20:20:00+05:30
+last_updated: 2026-12-04T22:52:00+05:30
 project: origo-design
 project_key: NOKEY
 tracking_system: file-system
@@ -65,6 +65,7 @@ development_status:
   2-5-utility-and-interaction-behaviors: done
   epic-2-retrospective: done
   retro-2-living-admin-template-showcase: done
+  retro-2-block-scroll-support: done
   epic-3: backlog
   3-1-media-and-asset-viewers: backlog
   3-2-standard-charts-and-dashboards: backlog
@@ -118,7 +119,7 @@ action_items:
   - epic: 2
     action: 'Wire blockScroll support in OrigoOverlayService and DialogComponent (resolving Story 2.2 deferred debt)'
     owner: 'Charlie'
-    status: open
+    status: done
   - epic: 2
     action: 'Complete Epic 3 Technical Spike for Canvas/SVG token bridging in Shadow DOM, strict CSP PDFViewer, and reflow-free drag-and-drop'
     owner: 'Charlie, Winston'

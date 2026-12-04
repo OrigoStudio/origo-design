@@ -58,6 +58,8 @@ export interface OrigoOverlayConfig {
   closeOnOutsideClick?: boolean;
   closeOnEscape?: boolean;
   trapFocus?: boolean;
+  /** Blocks document-level scrolling via CDK BlockScrollStrategy when true (takes precedence over connected reposition). */
+  blockScroll?: boolean;
   viewContainerRef?: ViewContainerRef;
   direction?: 'ltr' | 'rtl';
   themeScope?: string;

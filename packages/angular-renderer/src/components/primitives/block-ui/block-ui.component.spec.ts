@@ -192,4 +192,16 @@ describe('BlockUIComponent', () => {
     expect(component).toBeTruthy();
     expect(component.isBlocked()).toBe(false);
   });
+
+  it('should pass blockScroll: true when opening full-screen overlay', () => {
+    const createSpy = jest.spyOn(overlayService, 'create');
+
+    fixture.componentRef.setInput('contract', createContract({ blocked: true, fullScreen: true }));
+    fixture.detectChanges();
+
+    expect(createSpy).toHaveBeenCalledWith(
+      expect.objectContaining({ blockScroll: true }),
+      expect.anything()
+    );
+  });
 });

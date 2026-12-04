@@ -34,6 +34,10 @@ describe('Epic 2 & Overview Showcase Routes', () => {
     vi.restoreAllMocks();
     if (typeof document !== 'undefined') {
       document.body.innerHTML = '';
+      document.documentElement.classList.remove('cdk-global-scrollblock');
+      document.documentElement.style.top = '';
+      document.documentElement.style.left = '';
+      delete (document.documentElement as unknown as Record<string, unknown>)['scrollHeight'];
     }
   });
 
@@ -87,7 +91,12 @@ describe('Epic 2 & Overview Showcase Routes', () => {
     expect(fixture.componentInstance.completedSteps()).toEqual([]);
   });
 
-  it('opens Dialog overlay into document.body from OverlaysPageComponent', () => {
+  it('opens Dialog overlay into document.body from OverlaysPageComponent and manages blockScroll', () => {
+    Object.defineProperty(document.documentElement, 'scrollHeight', {
+      value: 2000,
+      configurable: true,
+    });
+
     const fixture = TestBed.createComponent(OverlaysPageComponent);
     fixture.detectChanges();
     const host = fixture.nativeElement as HTMLElement;
@@ -100,6 +109,30 @@ describe('Epic 2 & Overview Showcase Routes', () => {
 
     expect(fixture.componentInstance.dialogVisible()).toBe(true);
     expect(document.body.querySelector('.cdk-overlay-container')).toBeTruthy();
+    expect(document.documentElement.classList.contains('cdk-global-scrollblock')).toBe(true);
+
+    // Close dialog and verify scrollblock is removed
+    fixture.componentInstance.dialogVisible.set(false);
+    fixture.detectChanges();
+    TestBed.flushEffects();
+    expect(document.documentElement.classList.contains('cdk-global-scrollblock')).toBe(false);
+
+    // Toggle blockScroll OFF and verify opening dialog does not apply .cdk-global-scrollblock
+    const toggleHost = queryDeep(host, '[data-testid="toggle-block-scroll-btn"]') as HTMLElement;
+    const toggleBtn = (toggleHost.shadowRoot ?? toggleHost).querySelector(
+      'button'
+    ) as HTMLButtonElement;
+    toggleBtn.click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.dialogBlockScroll()).toBe(false);
+
+    openBtn.click();
+    fixture.detectChanges();
+    TestBed.flushEffects();
+    expect(fixture.componentInstance.dialogVisible()).toBe(true);
+    expect(document.documentElement.classList.contains('cdk-global-scrollblock')).toBe(false);
+
+    fixture.destroy();
   });
 
   it('renders FeedbackPageComponent and opens Snackbar', () => {

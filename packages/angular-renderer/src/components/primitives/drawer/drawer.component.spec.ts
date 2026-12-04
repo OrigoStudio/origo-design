@@ -262,4 +262,70 @@ describe('DrawerComponent', () => {
     });
     expect(() => fixture.detectChanges()).not.toThrow();
   });
+
+  it('should block document scroll by default and restore on close/destroy', async () => {
+    Object.defineProperty(document.documentElement, 'scrollHeight', {
+      value: 2000,
+      configurable: true,
+    });
+
+    try {
+      fixture.componentRef.setInput('contract', {
+        id: 'drawer-block-scroll-default',
+        type: 'Drawer',
+        props: { header: 'Scroll Blocking Drawer', visible: true },
+      });
+      fixture.detectChanges();
+      await new Promise(resolve => setTimeout(resolve, 10));
+
+      expect(document.documentElement.classList.contains('cdk-global-scrollblock')).toBe(true);
+
+      fixture.componentRef.setInput('contract', {
+        id: 'drawer-block-scroll-default',
+        type: 'Drawer',
+        props: { header: 'Scroll Blocking Drawer', visible: false },
+      });
+      fixture.detectChanges();
+      await new Promise(resolve => setTimeout(resolve, 10));
+
+      expect(document.documentElement.classList.contains('cdk-global-scrollblock')).toBe(false);
+
+      fixture.componentRef.setInput('contract', {
+        id: 'drawer-block-scroll-default',
+        type: 'Drawer',
+        props: { header: 'Scroll Blocking Drawer', visible: true },
+      });
+      fixture.detectChanges();
+      await new Promise(resolve => setTimeout(resolve, 10));
+      expect(document.documentElement.classList.contains('cdk-global-scrollblock')).toBe(true);
+
+      fixture.destroy();
+      expect(document.documentElement.classList.contains('cdk-global-scrollblock')).toBe(false);
+    } finally {
+      delete (document.documentElement as unknown as Record<string, unknown>)['scrollHeight'];
+      document.documentElement.classList.remove('cdk-global-scrollblock');
+    }
+  });
+
+  it('should not block document scroll when blockScroll is false', async () => {
+    Object.defineProperty(document.documentElement, 'scrollHeight', {
+      value: 2000,
+      configurable: true,
+    });
+
+    try {
+      fixture.componentRef.setInput('contract', {
+        id: 'drawer-non-blocking',
+        type: 'Drawer',
+        props: { header: 'Non-Blocking Drawer', visible: true, blockScroll: false },
+      });
+      fixture.detectChanges();
+      await new Promise(resolve => setTimeout(resolve, 10));
+
+      expect(document.documentElement.classList.contains('cdk-global-scrollblock')).toBe(false);
+    } finally {
+      delete (document.documentElement as unknown as Record<string, unknown>)['scrollHeight'];
+      document.documentElement.classList.remove('cdk-global-scrollblock');
+    }
+  });
 });

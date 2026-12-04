@@ -228,4 +228,71 @@ describe('DialogComponent', () => {
     });
     expect(() => fixture.detectChanges()).not.toThrow();
   });
+
+  it('should block document scroll by default and restore on close/destroy', async () => {
+    Object.defineProperty(document.documentElement, 'scrollHeight', {
+      value: 2000,
+      configurable: true,
+    });
+
+    try {
+      fixture.componentRef.setInput('contract', {
+        id: 'dialog-block-scroll-default',
+        type: 'Dialog',
+        props: { header: 'Scroll Blocking Dialog', visible: true },
+      });
+      fixture.detectChanges();
+      await new Promise(resolve => setTimeout(resolve, 10));
+
+      expect(document.documentElement.classList.contains('cdk-global-scrollblock')).toBe(true);
+
+      fixture.componentRef.setInput('contract', {
+        id: 'dialog-block-scroll-default',
+        type: 'Dialog',
+        props: { header: 'Scroll Blocking Dialog', visible: false },
+      });
+      fixture.detectChanges();
+      await new Promise(resolve => setTimeout(resolve, 10));
+
+      expect(document.documentElement.classList.contains('cdk-global-scrollblock')).toBe(false);
+
+      // Re-open and verify destroy() restores scroll
+      fixture.componentRef.setInput('contract', {
+        id: 'dialog-block-scroll-default',
+        type: 'Dialog',
+        props: { header: 'Scroll Blocking Dialog', visible: true },
+      });
+      fixture.detectChanges();
+      await new Promise(resolve => setTimeout(resolve, 10));
+      expect(document.documentElement.classList.contains('cdk-global-scrollblock')).toBe(true);
+
+      fixture.destroy();
+      expect(document.documentElement.classList.contains('cdk-global-scrollblock')).toBe(false);
+    } finally {
+      delete (document.documentElement as unknown as Record<string, unknown>)['scrollHeight'];
+      document.documentElement.classList.remove('cdk-global-scrollblock');
+    }
+  });
+
+  it('should not block document scroll when blockScroll is false', async () => {
+    Object.defineProperty(document.documentElement, 'scrollHeight', {
+      value: 2000,
+      configurable: true,
+    });
+
+    try {
+      fixture.componentRef.setInput('contract', {
+        id: 'dialog-non-blocking',
+        type: 'Dialog',
+        props: { header: 'Non-Blocking Dialog', visible: true, blockScroll: false },
+      });
+      fixture.detectChanges();
+      await new Promise(resolve => setTimeout(resolve, 10));
+
+      expect(document.documentElement.classList.contains('cdk-global-scrollblock')).toBe(false);
+    } finally {
+      delete (document.documentElement as unknown as Record<string, unknown>)['scrollHeight'];
+      document.documentElement.classList.remove('cdk-global-scrollblock');
+    }
+  });
 });
