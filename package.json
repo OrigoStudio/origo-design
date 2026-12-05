@@ -16,6 +16,7 @@
     "perf:benchmark": "ts-node tools/benchmarks/compare-baseline.ts",
     "perf:test": "ts-node tools/benchmarks/run-tests.ts",
     "spike:epic7": "node tools/spikes/epic7-worker-csp/build-spike.js",
+    "spike:epic3": "ts-node --project tsconfig.base.json tools/spikes/epic3-architecture/run-spike.ts",
     "spike:overlay": "ts-node --project tsconfig.base.json tools/spikes/overlay-shadowdom/run-spike.ts",
     "prepare": "husky",
     "release": "nx release --skip-publish",

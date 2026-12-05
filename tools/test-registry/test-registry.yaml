@@ -1027,6 +1027,15 @@ test_cases:
       - retro-1-overlay-portal-architecture
     last_result: pass
     results: {}
+  - id: spike-epic3-architecture
+    description: 'Verifies Epic 3 technical spike: Canvas/SVG token bridging in Shadow DOM, strict CSP PDFViewer worker/canvas, and reflow-free drag-and-drop'
+    package: 'tools'
+    spec_file: tools/spikes/epic3-architecture/run-spike.ts
+    type: unit
+    affected_stories:
+      - retro-2-epic-3-technical-spike
+    last_result: pass
+    results: {}
   - id: renderer-primitive-pagination
     description: 'Verifies Pagination primitive rendering, navigation calculations, and logic'
     package: '@origo/angular-renderer'

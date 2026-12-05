@@ -393,3 +393,8 @@
 
 - `DialogComponent` and `DrawerComponent` `closeDialog()`/`closeDrawer()` call `close()` without `dispose()` across open/close cycles [`packages/angular-renderer/src/components/primitives/dialog/dialog.component.ts:252`, `packages/angular-renderer/src/components/primitives/drawer/drawer.component.ts:221`] — pre-existing overlay lifecycle behavior from Story 2.2.
 - Dynamic contract prop updates (including `blockScroll`) while `Dialog`/`Drawer` is already open are not applied to the existing `CdkOverlayRef` [`packages/angular-renderer/src/components/primitives/dialog/dialog.component.ts:226`, `packages/angular-renderer/src/components/primitives/drawer/drawer.component.ts:194`] — pre-existing pattern across overlay props (`modal`, `position`, `closeOnEscape`).
+
+
+## Deferred from: code review of retro-2-epic-3-technical-spike.md (2026-12-05)
+
+- 2D intra-column vs. cross-column Kanban keyboard reordering (`orderedZoneIds` 1D model in spike; full 2D grid navigation deferred to Story 3.4 `KanbanBoard`) [`tools/spikes/epic3-architecture/reflow-free-drag.ts`:193] — deferred, Story 3.4 scope.
